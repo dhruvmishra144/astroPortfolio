@@ -28,6 +28,13 @@
       run: go('/projects/LaCasaRetreats'),
     },
     {
+      id: 'closeroot',
+      label: 'Closeroot',
+      hint: 'CASE',
+      group: 'Projects',
+      run: go('/projects/Closeroot'),
+    },
+    {
       id: 'linkedin',
       label: 'LinkedIn',
       hint: 'EXT',

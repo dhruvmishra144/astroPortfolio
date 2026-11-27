@@ -68,4 +68,21 @@ export const projects: ProjectCard[] = [
     featured: true,
     tint: 'c',
   },
+  {
+    href: '/projects/Closeroot',
+    index: '02',
+    title: 'Closeroot',
+    category: 'Learning Platform',
+    categorySub: 'Education Technology',
+    status: 'Live product',
+    forWhom: 'For students, families, teachers and administrators on one learning platform',
+    problem:
+      'Online learning needs coordination between students, families, teachers and administrators, not just a link between a student and a teacher.',
+    outcome:
+      'A connected learning platform: public website, student and family experience, teacher workspace and an admin dashboard, designed and built solo with Claude as AI development collaborator.',
+    metrics: [{ value: '16', label: 'administrative sections in one dashboard' }],
+    tags: ['React 19', 'Firebase', 'Google Calendar & Meet', 'Solo, AI-assisted'],
+    featured: false,
+    tint: 'a',
+  },
 ];

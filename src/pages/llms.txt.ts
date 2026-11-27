@@ -35,7 +35,8 @@ spec.
 ## Pages
 
 - [Home](${origin}/): Positioning, selected work, capability pillars with a verifiable proof line each, and the experience timeline.
-- [LaCasa Retreats case study](${origin}/projects/LaCasaRetreats): The one deep case study. A live booking platform and property-management system for a 17-property short-stay operator in Noida, India — five booking channels reconciled into one calendar, designed and built solo end to end. Includes documented trade-offs and their costs, not just outcomes.
+- [LaCasa Retreats case study](${origin}/projects/LaCasaRetreats): A live booking platform and property-management system for a 17-property short-stay operator in Noida, India — five booking channels reconciled into one calendar, designed and built solo end to end. Includes documented trade-offs and their costs, not just outcomes.
+- [Closeroot case study](${origin}/projects/Closeroot): A live online learning platform connecting students, families, teachers and administrators — public website, student and family experience, teacher workspace and a 16-section admin dashboard. Product design and development done solo, with Claude as the AI development collaborator; the page separates what AI accelerated from what the author owned.
 - [LaCasa design system](${origin}/design-systems/lacasa-retreats): Tokens and components sampled from the shipped product.
 - [Resume](${origin}/resume): Full work history, competencies, education, certifications.
 - [About](${origin}/about-me): Personal context — not professional claims.

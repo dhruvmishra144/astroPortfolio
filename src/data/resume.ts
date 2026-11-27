@@ -191,6 +191,7 @@ export const roles: Role[] = [
         tag: 'UX Architecture & Frontend',
         project: 'Closeroot',
         text: 'Spearheaded UI/UX architecture and web platform implementation for a global 1-on-1 tutoring ecosystem, streamlining educator onboarding and class discovery conversion.',
+        link: { label: 'View case study', href: '/projects/Closeroot' },
       },
       {
         tag: 'Full-Stack Web Engineering',

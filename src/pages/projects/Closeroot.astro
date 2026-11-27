@@ -1,0 +1,486 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Section from '../../components/story/Section.astro';
+import StatRow from '../../components/story/StatRow.astro';
+import CaseTocNav from '../../components/story/CaseTocNav.astro';
+
+/*
+ * Content note: every claim on this page comes from the owner's own Closeroot
+ * write-up. The only number it supplies is "16" administrative sections (and
+ * the "four connected areas" it describes), so those are the only figures
+ * shown. No users, revenue, growth, ratings, timelines or client names.
+ */
+
+const stack = ['React 19', 'TypeScript', 'Firebase', 'Google Calendar & Meet', 'Solo, AI-assisted'];
+
+const stats = [
+  { value: '16', label: 'Admin sections' },
+  { value: '4', label: 'Connected product areas' },
+  { value: 'Solo', label: 'Execution, AI-assisted' },
+];
+
+const overview = [
+  { label: 'Product', value: 'Closeroot' },
+  { label: 'Industry', value: 'Education Technology' },
+  { label: 'Product type', value: 'Online learning platform' },
+  { label: 'Platform', value: 'Responsive web application' },
+  { label: 'Role', value: 'Product Designer & Frontend/Full-stack Developer' },
+  { label: 'Team', value: 'Solo execution with AI assistance' },
+  { label: 'Status', value: 'Live' },
+  { label: 'Development approach', value: 'AI-assisted development' },
+];
+
+const stakeholders = [
+  { title: 'Students', need: 'Access to classes, learning materials and academic support.' },
+  {
+    title: 'Parents and families',
+    need: 'Visibility into their children’s learning schedules and activities.',
+  },
+  {
+    title: 'Teachers',
+    need: 'Tools to manage availability, classes, resources and earnings.',
+  },
+  {
+    title: 'Administrators',
+    need: 'Operational visibility and control over the platform.',
+  },
+];
+
+const areas = [
+  {
+    title: 'Public website',
+    body: 'The entry point for discovering subjects, understanding the learning offering, exploring pricing, booking trials and progressing towards enrolment.',
+  },
+  {
+    title: 'Student and family experience',
+    body: 'A shared experience for accessing class schedules, calendars, learning materials and doubt support, with the ability to switch between children where applicable.',
+  },
+  {
+    title: 'Teacher experience',
+    body: 'A dedicated workspace for managing availability, scheduling, learning materials and earnings.',
+  },
+  {
+    title: 'Administrative experience',
+    body: 'An operational dashboard covering 16 functional sections, supporting platform administration and business workflows.',
+  },
+];
+
+const workflows = [
+  {
+    tag: 'A · Public-to-enrolment journey',
+    items: [
+      'Discovering learning offerings',
+      'Exploring pricing',
+      'Requesting trials',
+      'Progressing through enrolment',
+    ],
+  },
+  {
+    tag: 'B · Student and family workflows',
+    items: [
+      'Class calendar and schedules',
+      'Doubt support',
+      'Learning materials',
+      'Child switching for families managing multiple learners',
+    ],
+  },
+  {
+    tag: 'C · Teacher workflows',
+    items: [
+      'Availability management',
+      'Class scheduling',
+      'Learning material management',
+      'Earnings visibility',
+    ],
+  },
+  {
+    tag: 'D · Administrative workflows',
+    items: [
+      'Broader operational capabilities across 16 functional sections',
+      'Including role management, scheduling, payroll, referrals, audit logs and policy configuration',
+    ],
+  },
+];
+
+const consistency = [
+  'Navigation and information architecture',
+  'Reusable interface components',
+  'Dialogs and confirmation patterns',
+  'Loading, empty and error states',
+  'Role-specific access and workflows',
+  'Responsive layouts',
+];
+
+const techStack = [
+  { layer: 'Frontend', items: 'React 19, TypeScript 5.8, Vite 6, Tailwind CSS 4, React Router 7' },
+  {
+    layer: 'Backend and infrastructure',
+    items:
+      'Node.js, Express, Firebase Authentication, Cloud Firestore, Firebase Storage, Firebase Admin SDK, Firebase App Hosting',
+  },
+  {
+    layer: 'Third-party integrations',
+    items: 'Google Calendar, Google Meet, OAuth authentication, Nodemailer, WhatsApp integration',
+  },
+  {
+    layer: 'Quality and testing',
+    items: 'Jest 30, ESLint, TypeScript checks, Firebase Emulator Suite',
+  },
+];
+
+const calendarIntegration = [
+  'Google authentication and authorization',
+  'Calendar event creation',
+  'Google Meet meeting generation',
+  'Class invitations',
+  'Rescheduling workflows',
+  'Fallback handling for integration failures',
+];
+
+const aiOwned = [
+  'Defining the product structure',
+  'Making design and engineering decisions',
+  'Integrating the different systems',
+  'Validating the resulting experience',
+];
+
+const aiScope = [
+  'Product decisions',
+  'UX architecture',
+  'Interface design',
+  'Component planning',
+  'Frontend development',
+  'Backend implementation',
+  'Integration workflows',
+];
+
+const delivered = [
+  'A responsive public-facing website',
+  'Student and family learning experience',
+  'Teacher management workspace',
+  'Administrative dashboard with 16 functional sections',
+  'Reusable design system and component foundation',
+  'Firebase-backed authentication and data infrastructure',
+  'Google Calendar and Google Meet integrations',
+  'Scheduling, payroll, referral and audit workflows',
+];
+
+const learnings = [
+  {
+    title: 'Designing for multiple roles requires systems thinking.',
+    body: 'A student, parent, teacher and administrator interact with the same product ecosystem but have very different goals. The architecture must respect those differences without creating disconnected experiences.',
+  },
+  {
+    title: 'Product design extends beyond the interface.',
+    body: 'Authentication, permissions, scheduling, data relationships, integration failures and operational workflows all influence the user experience.',
+  },
+  {
+    title: 'AI changes how products can be built.',
+    body: 'Working with Claude enabled me to take on a broader implementation scope independently. However, successful execution still required clear architecture, careful decisions and validation.',
+  },
+];
+
+const strengths = ['Problem Solving', 'Systems Thinking', 'User Understanding'];
+
+const toc = [
+  { href: '#opportunity', label: 'Opportunity' },
+  { href: '#ecosystem', label: 'Ecosystem' },
+  { href: '#architecture', label: 'Architecture' },
+  { href: '#design', label: 'Connected design' },
+  { href: '#engineering', label: 'Engineering' },
+  { href: '#ai', label: 'Working with AI' },
+  { href: '#outcome', label: 'Outcome' },
+  { href: '#learnings', label: 'Learnings' },
+];
+---
+
+<Base
+  title="Closeroot Case Study"
+  description="A live, end-to-end personalised learning platform connecting students, families, teachers and administrators — product design and development done solo, with Claude as AI development collaborator."
+  schemaWork={{
+    name: 'Closeroot — end-to-end personalised learning platform',
+    description:
+      'A live online learning platform connecting students, families and teachers through live classes, learning resources and coordinated academic workflows. Product design and development done solo, with Claude as the AI development collaborator.',
+    url: 'https://dhruvmishra.in/projects/Closeroot',
+  }}
+>
+  <main id="content" class="page-shell pb-24 pt-20">
+    <section class="page-section max-w-4xl space-y-7">
+      <div class="flex flex-wrap gap-2">
+        {stack.map((item) => <span class="chip">{item}</span>)}
+      </div>
+
+      <div class="space-y-5">
+        <p class="section-label">Case study · Live product</p>
+        <h1 class="hero-title text-balance text-5xl leading-[0.95] text-foreground sm:text-6xl lg:text-7xl">
+          From a learning website to a connected education ecosystem.
+        </h1>
+        <p class="max-w-2xl text-base leading-8 text-muted sm:text-lg">
+          Closeroot is an online learning platform built around personalised education, connecting
+          students, families and teachers through live classes, learning resources and coordinated
+          academic workflows.
+        </p>
+        <p class="max-w-2xl text-base leading-8 text-muted sm:text-lg">
+          I independently handled the product design and development — the public-facing website,
+          student and family experience, teacher workflows, administrative capabilities, backend
+          infrastructure and third-party integrations — with Claude as my AI development
+          collaborator.
+        </p>
+      </div>
+
+      <StatRow stats={stats} cols={3} />
+
+      <dl class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          overview.map((fact) => (
+            <div class="rounded-2xl border border-border bg-surface p-4">
+              <dt class="text-[10px] font-semibold uppercase tracking-[0.2em] text-accent-text">{fact.label}</dt>
+              <dd class="mt-2 text-sm leading-6 text-muted">{fact.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <CaseTocNav items={toc} />
+
+    <Section id="opportunity" eyebrow="01 · The opportunity" title="More than connecting a student with a teacher">
+      <p>
+        Online learning involves more than connecting a student with a teacher. A successful
+        learning experience requires coordination between multiple stakeholders.
+      </p>
+      <div class="grid gap-4 sm:grid-cols-2" data-reveal-children>
+        {
+          stakeholders.map((s) => (
+            <article class="surface rounded-[1.5rem] p-5">
+              <h3 class="text-lg font-semibold text-foreground">{s.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-muted">{s.need}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p>
+        Closeroot needed a digital platform that could bring these interconnected experiences
+        together. The opportunity was to create a unified product experience instead of treating
+        the public website, learning dashboard, teacher tools and administrative operations as
+        disconnected systems.
+      </p>
+    </Section>
+
+    <Section id="ecosystem" eyebrow="02 · Understanding the ecosystem" title="Four connected areas, one product">
+      <p>I approached the product as a multi-role platform with four connected areas.</p>
+      <div class="grid gap-4 sm:grid-cols-2" data-reveal-children>
+        {
+          areas.map((a, i) => (
+            <article class="surface rounded-[1.5rem] p-6">
+              <p class="section-label mb-3">Area 0{i + 1}</p>
+              <h3 class="text-lg font-semibold text-foreground">{a.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-muted">{a.body}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="text-foreground">
+        The challenge was to make these different experiences feel like parts of one coherent
+        product.
+      </p>
+    </Section>
+
+    <Section id="architecture" eyebrow="03 · Product architecture" title="Workflows and the relationships between roles">
+      <p>
+        Rather than designing individual screens in isolation, I focused on the underlying
+        workflows and relationships between roles.
+      </p>
+      <div class="grid gap-4" data-reveal-children>
+        {
+          workflows.map((w) => (
+            <article class="surface rounded-[1.5rem] p-6">
+              <p class="section-label mb-4">{w.tag}</p>
+              <ul class="grid gap-3 text-sm leading-7 text-muted sm:grid-cols-2">
+                {
+                  w.items.map((item) => (
+                    <li class="flex gap-3">
+                      <span class="bullet-dot mt-2.5 bg-accent" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </Section>
+
+    <Section id="design" eyebrow="04 · Designing a connected experience" title="A shared ecosystem, not four unrelated interfaces">
+      <p>
+        One of the important decisions was to treat the platform as a shared ecosystem rather than
+        four unrelated interfaces. The experience needed to maintain consistency across:
+      </p>
+      <ul class="flex flex-wrap gap-2" aria-label="Areas of consistency">
+        {consistency.map((item) => <li class="chip">{item}</li>)}
+      </ul>
+      <p>
+        I developed a reusable design system and component foundation to support consistency
+        across the public website and application interfaces. This helped establish a common
+        interaction language while allowing each role to have its own relevant tools.
+      </p>
+    </Section>
+
+    <Section id="engineering" eyebrow="05 · Engineering the product" title="Beyond the frontend">
+      <p>
+        The implementation extended beyond the frontend. I worked across the application
+        architecture, authentication, database, backend services and third-party integrations.
+      </p>
+      <dl class="grid gap-3">
+        {
+          techStack.map((row) => (
+            <div class="rounded-2xl border border-border bg-surface p-5 sm:flex sm:gap-6">
+              <dt class="shrink-0 text-xs font-semibold uppercase tracking-[0.16em] text-accent-text sm:w-48">
+                {row.layer}
+              </dt>
+              <dd class="mt-2 text-sm leading-7 text-muted sm:mt-0">{row.items}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <div class="surface rounded-[1.5rem] p-6">
+        <p class="section-label mb-3">Integration engineering</p>
+        <h3 class="text-lg font-semibold text-foreground">Google Calendar and Google Meet</h3>
+        <p class="mt-3 text-sm leading-7 text-muted">
+          A particularly important part of the platform. The implementation supported:
+        </p>
+        <ul class="mt-4 grid gap-3 text-sm leading-7 text-muted sm:grid-cols-2">
+          {
+            calendarIntegration.map((item) => (
+              <li class="flex gap-3">
+                <span class="bullet-dot mt-2.5 bg-accent" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-4 text-sm leading-7 text-muted">
+          The goal was to connect scheduling and live learning workflows without making users
+          manage separate systems manually.
+        </p>
+      </div>
+    </Section>
+
+    <Section id="ai" eyebrow="06 · Building with AI" title="Solo, with Claude as a development collaborator">
+      <p>
+        I handled the project independently, using Claude as my AI development collaborator
+        throughout the implementation. AI accelerated implementation, but I remained responsible
+        for the decisions that shape the product.
+      </p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <article class="surface rounded-[1.5rem] p-6">
+          <p class="section-label mb-3">Where I worked</p>
+          <p class="text-sm leading-7 text-muted">
+            My role extended across:
+          </p>
+          <ul class="mt-4 grid gap-2 text-sm leading-7 text-muted">
+            {
+              aiScope.map((item) => (
+                <li class="flex gap-3">
+                  <span class="bullet-dot mt-2.5 bg-accent" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </article>
+        <article class="surface rounded-[1.5rem] p-6">
+          <p class="section-label mb-3">What I owned</p>
+          <p class="text-sm leading-7 text-muted">
+            AI accelerated implementation. I remained responsible for:
+          </p>
+          <ul class="mt-4 grid gap-2 text-sm leading-7 text-muted">
+            {
+              aiOwned.map((item) => (
+                <li class="flex gap-3">
+                  <span class="bullet-dot mt-2.5 bg-accent" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </article>
+      </div>
+      <p>
+        This project demonstrates an AI-assisted product development workflow in which design
+        thinking and technical execution remain closely connected.
+      </p>
+    </Section>
+
+    <Section id="outcome" eyebrow="07 · The outcome" title="A live, connected education platform">
+      <p>
+        Closeroot progressed from a collection of learning and operational requirements into a
+        live, connected education platform. The delivered product includes:
+      </p>
+      <ul class="grid gap-3" data-reveal-children>
+        {
+          delivered.map((item) => (
+            <li class="flex gap-4 rounded-2xl border border-border bg-surface p-4">
+              <span class="bullet-dot mt-2.5 bg-accent shadow-[0_0_22px_var(--accent-soft)]" aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="text-foreground">
+        The result is an end-to-end product experience spanning discovery, learning, teaching and
+        platform operations.
+      </p>
+    </Section>
+
+    <Section id="learnings" eyebrow="08 · Key learnings" title="What this project taught me">
+      <div class="grid gap-3" data-reveal-children>
+        {
+          learnings.map((point) => (
+            <div class="flex gap-4 rounded-2xl border border-border bg-surface p-5">
+              <span class="bullet-dot mt-2.5 bg-accent-caution shadow-[0_0_22px_var(--accent-caution-soft)]" aria-hidden="true" />
+              <div>
+                <h3 class="text-base font-semibold text-foreground">{point.title}</h3>
+                <p class="mt-2 text-base leading-8">{point.body}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </Section>
+
+    <Section eyebrow="The bigger picture" title="Three strengths, one product">
+      <p>Closeroot represents the intersection of my three core strengths:</p>
+      <ul class="flex flex-wrap gap-2" aria-label="Core strengths">
+        {strengths.map((s) => <li class="chip">{s}</li>)}
+      </ul>
+      <p>
+        I didn&rsquo;t just design the screens. I worked across the product experience and its
+        underlying implementation to bring the platform to life.
+      </p>
+
+      <a href="/" class="button-secondary mt-2 w-fit px-5 py-3 text-sm">
+        Back to homepage
+        <Icon name="arrow-right-thin" class="text-lg" />
+      </a>
+    </Section>
+  </main>
+</Base>
+
+<script>
+  import { initCaseStudyChrome } from '../../scripts/caseStudyChrome';
+  import { initReveal } from '../../scripts/reveal';
+
+  // No ReadingToggle here: this write-up is a single reading depth, so a
+  // scannable/deep switch would have nothing to switch between. The shared
+  // chrome still wires the sticky TOC scrollspy.
+  initCaseStudyChrome({ storageKey: 'closeroot-view' });
+
+  initReveal({
+    revealSelector: '[data-reveal]',
+    revealChildrenSelector: '[data-reveal-children]',
+  });
+</script>

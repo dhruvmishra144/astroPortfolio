@@ -19,12 +19,13 @@ const EXCLUDE = new Set(['/404']);
 
 /**
  * Relative weight only — priority is a hint about importance *within this site*,
- * not a ranking lever. The landing page and the one finished case study are what
- * this site exists to get people to.
+ * not a ranking lever. The landing page and the case studies are what this site
+ * exists to get people to.
  */
 const PRIORITY: Record<string, string> = {
   '/': '1.0',
   '/projects/LaCasaRetreats': '0.9',
+  '/projects/Closeroot': '0.9',
   '/resume': '0.8',
   '/contact': '0.7',
   '/about-me': '0.6',
