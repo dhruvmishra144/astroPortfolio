@@ -187,6 +187,23 @@
     scroll-behavior: smooth;
   }
 
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+
   html[data-theme='dark'] {
     color-scheme: dark;
   }
@@ -200,7 +217,7 @@
     font-weight: 400;
     line-height: 1.6;
     letter-spacing: -0.01em;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body::before {

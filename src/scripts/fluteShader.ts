@@ -1,32 +1,16 @@
-import gsap from 'gsap';
-
 /**
- * Hero shader: concentric light "rings" cut into diagonal flutes, with a small
- * chromatic offset per colour channel.
+ * Hero shader: WebGL2 port of the Shader Lines effect (mosaic-quantized
+ * concentric light rings with per-column random phase stagger and chromatic
+ * channel offsets).
  *
- * The fragment maths is a port of an existing three.js ShaderAnimation
- * component. That component pulled in React and three.js to draw one
- * full-screen quad, which is ~150 KB for no gain on this Astro site, so this is
- * the same shader on raw WebGL2: no dependencies, ~3 KB.
- *
- * Differences from the original, all deliberate:
- *  - it draws light on black, which would be a black box on the light theme.
- *    Here the output is premultiplied-alpha: on dark the streaks glow in the
- *    original colours; on light they become denim ink on a transparent
- *    background (the theme is read from the live tokens, not hardcoded);
- *  - it fades in from the left, because the hero's text sits there and white
- *    streaks behind it would cost contrast;
- *  - it renders at reduced resolution, runs only while visible, ticks on
- *    GSAP's clock (one clock, no second rAF loop), and draws a single still
- *    frame under prefers-reduced-motion;
- *  - it runs two staggered waves, each crossing the screen in ~10s and
- *    restarting at the edge (a new ring every ~5s), instead of one ring on a
- *    13s cycle that spent most of that time off-screen.
+ * Keeps raw WebGL2 (~3 KB, zero React / Three.js CDN overhead) and adapts output
+ * for both themes: denim-blue ink on a transparent canvas in light mode, and
+ * luminous cyan/violet-tinted rings in dark mode, faded on the left so the
+ * hero display typography retains full contrast.
  */
 
 const VERT = /* glsl */ `#version 300 es
 void main() {
-  // Full-screen triangle from the vertex id: no buffers to create or leak.
   vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
   gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
 }`;
@@ -34,82 +18,55 @@ void main() {
 const FRAG = /* glsl */ `#version 300 es
 precision highp float;
 
-// Waves in flight at once, and seconds for one to cross the screen.
-#define WAVES 2
-#define TRAVEL 10.0
-
 uniform vec2 uRes;
 uniform float uTime;
 uniform float uStrength;
 uniform float uLight;
-uniform float uPeriod;
+uniform vec2 uOrigin;
 uniform vec3 uInkA;
 uniform vec3 uInkB;
 out vec4 outColor;
 
+float hash11(float x) {
+  return fract(sin(x * 12.9898) * 43758.5453123);
+}
+
 void main() {
   vec2 frag = gl_FragCoord.xy;
   vec2 uv = (frag * 2.0 - uRes) / min(uRes.x, uRes.y);
-  float lineWidth = 0.002;
 
-  // Vertical flutes. The original stepped the ring radius by mod(uv.x + uv.y,
-  // 0.2), which cut it into diagonal bands. Using x alone makes the bands
-  // vertical; dividing by the period first makes their width a uniform, set
-  // from JS in CSS pixels, so the flute density is the same on every screen.
-  // Each flute still steps the ring by up to 0.2 (the original's amplitude),
-  // which is what makes neighbouring flutes read as separate pieces of glass.
-  float x = uv.x / uPeriod;
-  float f = fract(x);
-  float step_ = f * 0.2;
+  // Mosaic quantization from shader-lines.tsx (256/4 = 64 cols, 256/2 = 128 rows)
+  // giving crisp vertical fluted strips and fine horizontal shimmer.
+  vec2 grid = vec2(64.0, 128.0);
+  vec2 mUv = floor(uv * grid) / grid;
 
-  // Waves. The original ran one ring out to radius 5 while the screen only
-  // spans ~2, so most of every cycle was empty and the whole thing felt slow.
-  // Now WAVES rings are in flight at once, phase-staggered. Each travels from
-  // the origin to just past the farthest corner and restarts there, so a new
-  // wave is always being born as an old one reaches the edge. Waves fade in at
-  // birth and out at the end, so nothing pops at the restart.
-  // ext is the half-extent of the visible area in uv units (the short side
-  // spans [-1, 1], so the long side is wider).
-  vec2 ext = uRes / min(uRes.x, uRes.y);
-  vec2 origin = vec2(0.24 * ext.x, 0.05 * ext.y);
-  float r = length(uv - origin);
-  float maxR = length(abs(origin) + ext);
+  float t = uTime * 0.08 + hash11(mUv.x) * 0.4;
+  float lineWidth = 0.0011;
+  float dist = length(mUv - uOrigin);
 
   vec3 c = vec3(0.0);
-  for (int w = 0; w < WAVES; w++) {
-    float tw = fract(uTime / TRAVEL + float(w) / float(WAVES));
-    float life = smoothstep(0.0, 0.06, tw) * (1.0 - smoothstep(0.82, 1.0, tw));
-    vec3 cw = vec3(0.0);
-    for (int j = 0; j < 3; j++) {
-      // i = 0 contributes nothing (its weight is i*i), so it is skipped.
-      for (int i = 1; i < 5; i++) {
-        float fi = float(i);
-        // Small per-line / per-channel phase offsets give the original's
-        // clustered lines and chromatic fringe, kept as one tight group.
-        float ring = clamp(tw + 0.01 * (fi - float(j)), 0.0, 1.0) * maxR;
-        float d = abs(ring - r + step_);
-        // max(): the original divides by values that reach zero.
-        cw[j] += lineWidth * fi * fi / max(d, 0.0005);
-      }
+  for (int j = 0; j < 3; j++) {
+    for (int i = 1; i < 5; i++) {
+      float fi = float(i);
+      float fj = float(j);
+      float wave = fract(t - 0.01 * fj + fi * 0.012) * 1.45;
+      c[j] += lineWidth * (fi * fi) / max(abs(wave - dist), 0.0012);
     }
-    c += cw * life;
   }
 
-  // A crisp seam on each flute's leading edge, anti-aliased with the pixel
-  // derivative so it stays ~1-2px wide at any resolution.
-  float seam = smoothstep(0.0, fwidth(x) * 2.0, f);
-  c *= 0.5 + 0.5 * seam;
+  // Flip channel order like shader-lines (color[2], color[1], color[0])
+  vec3 lines = vec3(c.b, c.g, c.r);
 
   vec2 p = frag / uRes;
-  float mask = smoothstep(0.12, 0.7, p.x) * uStrength;
-  float k = clamp(max(c.r, max(c.g, c.b)), 0.0, 1.0);
+  float mask = smoothstep(0.10, 0.72, p.x) * uStrength;
+  float k = clamp(max(lines.r, max(lines.g, lines.b)), 0.0, 1.0);
 
   if (uLight > 0.5) {
-    vec3 ink = mix(uInkB, uInkA, clamp(c.r - c.b + 0.5, 0.0, 1.0));
-    float a = k * mask * 0.75;
+    vec3 ink = mix(uInkB, uInkA, clamp(lines.b - lines.r + 0.5, 0.0, 1.0));
+    float a = k * mask * 0.68;
     outColor = vec4(ink * a, a);
   } else {
-    vec3 col = clamp(c, 0.0, 1.0) * 0.7 * mask;
+    vec3 col = clamp(lines, 0.0, 1.0) * 0.75 * mask;
     outColor = vec4(col, k * mask);
   }
 }`;
@@ -179,7 +136,7 @@ export function initFluteShader(canvas: HTMLCanvasElement, host: HTMLElement): (
     time: gl.getUniformLocation(program, 'uTime'),
     strength: gl.getUniformLocation(program, 'uStrength'),
     light: gl.getUniformLocation(program, 'uLight'),
-    period: gl.getUniformLocation(program, 'uPeriod'),
+    origin: gl.getUniformLocation(program, 'uOrigin'),
     inkA: gl.getUniformLocation(program, 'uInkA'),
     inkB: gl.getUniformLocation(program, 'uInkB'),
   };
@@ -202,11 +159,7 @@ export function initFluteShader(canvas: HTMLCanvasElement, host: HTMLElement): (
 
   const applyLayout = () => {
     const rect = host.getBoundingClientRect();
-    // Sharp edges need near-native resolution: at ~half res the browser's
-    // bilinear upscale smeared every flute seam. 1 CSS px per canvas px on
-    // desktop (not device px: the shader is cheap, but 4x DPR is not free);
-    // lower on phones, where the layer is also dimmer.
-    const scale = narrowQuery.matches ? 0.65 : 1;
+    const scale = narrowQuery.matches ? 0.5 : 1;
     const w = Math.max(2, Math.round(rect.width * scale));
     const h = Math.max(2, Math.round(rect.height * scale));
     if (canvas.width !== w || canvas.height !== h) {
@@ -215,10 +168,11 @@ export function initFluteShader(canvas: HTMLCanvasElement, host: HTMLElement): (
     }
     gl.viewport(0, 0, w, h);
     gl.uniform2f(u.res, w, h);
-    // Flute width in CSS px -> shader units (uv spans 2 over the short side).
-    const fluteCss = narrowQuery.matches ? 18 : 26;
-    gl.uniform1f(u.period, (2 * fluteCss) / Math.min(rect.width, rect.height));
-    // Dimmer when stacked: the headline then sits across the whole width.
+
+    const minDim = Math.max(1, Math.min(w, h));
+    const extX = w / minDim;
+    const extY = h / minDim;
+    gl.uniform2f(u.origin, 0.22 * extX, 0.04 * extY);
     gl.uniform1f(u.strength, narrowQuery.matches ? 0.5 : 0.85);
   };
 
@@ -227,24 +181,27 @@ export function initFluteShader(canvas: HTMLCanvasElement, host: HTMLElement): (
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
-  // Shader time is real seconds (one wave crosses the screen in TRAVEL, see the
-  // shader). 3s puts the two waves at ~30% and ~80% of their travel, so the
-  // still frame shows rings spread across the screen.
-  const STILL_TIME = 3;
-  const SPEED = 1;
+  const STILL_TIME = 6.5;
+  const startTime = performance.now();
+  let rafId = 0;
   let running = false;
   let visible = false;
+  let disposed = false;
 
-  const tick = () => draw(STILL_TIME + gsap.ticker.time * SPEED);
+  const tick = (now: number) => {
+    if (!running) return;
+    draw(STILL_TIME + (now - startTime) / 1000);
+    rafId = requestAnimationFrame(tick);
+  };
 
   const sync = () => {
     const shouldRun = visible && !reducedQuery.matches && !document.hidden;
     if (shouldRun && !running) {
-      gsap.ticker.add(tick);
       running = true;
+      rafId = requestAnimationFrame(tick);
     } else if (!shouldRun && running) {
-      gsap.ticker.remove(tick);
       running = false;
+      cancelAnimationFrame(rafId);
     }
     if (!running) draw(STILL_TIME);
     host.dataset.motion = running ? 'running' : reducedQuery.matches ? 'static' : 'paused';
@@ -252,8 +209,6 @@ export function initFluteShader(canvas: HTMLCanvasElement, host: HTMLElement): (
 
   applyTokens();
   applyLayout();
-  draw(STILL_TIME);
-  host.classList.add('is-ready');
 
   const io = new IntersectionObserver(
     ([entry]) => {
@@ -285,9 +240,16 @@ export function initFluteShader(canvas: HTMLCanvasElement, host: HTMLElement): (
   };
   canvas.addEventListener('webglcontextlost', onLost);
 
+  requestAnimationFrame(() => {
+    if (disposed) return;
+    draw(STILL_TIME);
+    host.classList.add('is-ready');
+  });
+
   function teardown() {
-    gsap.ticker.remove(tick);
+    disposed = true;
     running = false;
+    cancelAnimationFrame(rafId);
     io.disconnect();
     ro.disconnect();
     window.removeEventListener('themechange', onTheme);

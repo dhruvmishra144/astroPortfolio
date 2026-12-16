@@ -13,7 +13,7 @@ import AboutTeaser from '../components/landing/AboutTeaser.astro';
 <Base description="Design Engineer for complex SaaS, AI and data products. Ten years designing the interface and shipping the production front-end that runs it.">
   {/* Outside <main>: edge-to-edge, so it must not sit inside the clipped shell. */}
   <HeroFlutes />
-  <main id="content" class="page-shell overflow-x-hidden pb-24">
+  <main id="content" class="page-shell overflow-x-clip pb-24">
     <Hero />
     <ProjectGrid />
     <Capabilities />
@@ -25,7 +25,30 @@ import AboutTeaser from '../components/landing/AboutTeaser.astro';
 </Base>
 
 <script>
-  import { initReveal } from '../scripts/reveal';
+  /*
+   * Defer GSAP ScrollTrigger reveals & stacking cards until the visitor scrolls
+   * (or when reduced-motion is off and sections approach the viewport), keeping
+   * initial FCP/LCP crisp while delivering full scroll choreography with Lenis.
+   */
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let initialized = false;
+    const startScrollAnimations = () => {
+      if (initialized) return;
+      initialized = true;
+      Promise.all([import('../scripts/reveal'), import('../scripts/stackCards')]).then(
+        ([{ initReveal }, { initStackCards }]) => {
+          initReveal({
+            revealSelector: '[data-reveal]',
+            revealChildrenSelector: '[data-reveal-children]',
+          });
+          initStackCards('[data-stack-cards]');
+        }
+      );
+    };
 
-  initReveal({ heroSelector: '[data-hero]', revealSelector: '[data-reveal]' });
+    window.addEventListener('scroll', startScrollAnimations, { once: true, passive: true });
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(startScrollAnimations, { timeout: 3500 });
+    }
+  }
 </script>

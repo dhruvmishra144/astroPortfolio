@@ -35,7 +35,8 @@ import { socialLinks } from "../data/socialLinks";
       {/* Bento: the form is the large tile, each channel a small one. */}
       <div class="grid grid-cols-2 gap-4">
         <div class="bento-tile surface-strong col-span-2">
-          <div id="lead-form"></div>
+          <h2 class="sr-only">Send an inquiry</h2>
+          <div id="lead-form" class="min-h-[28rem]"></div>
         </div>
         {
           socialLinks.map(({ name, href, icon }) => (
@@ -62,6 +63,19 @@ import { socialLinks } from "../data/socialLinks";
     </section>
   </main>
 
+  <footer class="page-shell pb-12">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-xs text-subtle">
+      <span>© {new Date().getFullYear()} Dhruv Mishra · Design Engineer</span>
+      <nav aria-label="Footer" class="flex flex-wrap items-center gap-5">
+        <a href="/about-me" class="hover:text-foreground">About</a>
+        <a href="/resume" class="hover:text-foreground">Resume</a>
+        <a href="/contact" class="hover:text-foreground">Contact</a>
+        <a href="/privacy" class="hover:text-foreground">Privacy</a>
+        <a href="/terms" class="hover:text-foreground">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
   <style is:global>
     /*
       The embedded form is styled entirely through these custom properties —
@@ -84,6 +98,7 @@ import { socialLinks } from "../data/socialLinks";
 
   <script
     is:inline
+    defer
     src="https://tinycrm.dhruvmishra144.workers.dev/embed.js?v=2"
     data-tinycrm-key="pk_live_bd0d5c425e26b7f5547c4818908702e3"
     data-target="#lead-form"

@@ -5,7 +5,10 @@ import SeoSchema from '../components/SeoSchema.astro';
 import SiteNav from '../components/SiteNav.astro';
 import Footer from '../components/Footer.astro';
 import AuroraWaves from '../components/AuroraWaves.astro';
-import CommandPalette from '../components/CommandPalette.svelte';
+import PageLoader from '../components/PageLoader.astro';
+import WhatsAppChat from '../components/WhatsAppChat.astro';
+import poppins400Url from '../styles/fonts/pxiEyp8kv8JHgFVrJJfecnFHGPc.woff2?url';
+import paytoneUrl from '../styles/fonts/0nksC9P7MfYHj2oFtYm2ChTtgPvfiwq-.woff2?url';
 
 interface Props {
   title?: string;
@@ -68,13 +71,18 @@ const showFooter = normalizedPathname !== '/contact';
     <meta name="keywords" content="design engineer, design engineering, design systems, production front-end, interface architecture, React, TypeScript" />
     <meta name="author" content="Dhruv Mishra" />
     <meta name="generator" content={Astro.generator} />
+    <link rel="author" href="/about-me" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs site summary" />
     <link rel="icon" href="/icon.png" />
+    <link rel="preload" as="font" type="font/woff2" href={paytoneUrl} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={poppins400Url} crossorigin />
     <SeoHead title={fullTitle} description={description} image={image} noindex={noindex} />
     {/* Structured data is skipped on noindex pages — no point describing an
         entity to a crawler that has been told not to index the page. */}
     {!noindex && <SeoSchema work={schemaWork} />}
   </head>
   <body class="bg-background text-foreground antialiased">
+    <PageLoader />
     <a class="skip-link" href="#content">Skip to content</a>
     <div class="portfolio-background relative min-h-screen w-full isolate bg-background">
       <AuroraWaves />
@@ -84,7 +92,66 @@ const showFooter = normalizedPathname !== '/contact';
         {showFooter && <Footer />}
       </div>
     </div>
-    <CommandPalette client:idle />
+    <WhatsAppChat />
+    <script>
+      /*
+       * Mount the Svelte command palette only on first ⌘K / Ctrl+K or button
+       * click so initial page loads pay 0 KB for idle island hydration.
+       */
+      let mounted = false;
+      const mountPalette = () => {
+        if (mounted) return;
+        mounted = true;
+        Promise.all([import('svelte'), import('../components/CommandPalette.svelte')]).then(
+          ([{ mount }, { default: CommandPalette }]) => {
+            const target = document.createElement('div');
+            document.body.appendChild(target);
+            mount(CommandPalette, { target, props: { initialOpen: true } });
+          }
+        );
+      };
+
+      const onInitialKeydown = (e: KeyboardEvent) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          cleanup();
+          mountPalette();
+        }
+      };
+      const onInitialClick = (e: Event) => {
+        if ((e.target as Element | null)?.closest('[data-command-open]')) {
+          e.preventDefault();
+          cleanup();
+          mountPalette();
+        }
+      };
+      const cleanup = () => {
+        window.removeEventListener('keydown', onInitialKeydown);
+        document.removeEventListener('click', onInitialClick);
+      };
+
+      window.addEventListener('keydown', onInitialKeydown);
+      document.addEventListener('click', onInitialClick);
+
+      if ('modelContext' in navigator) {
+        import('../scripts/webmcp').then((m) => m.registerPortfolioWebMcp()).catch(() => {});
+      }
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const startSmoothScroll = () => {
+          import('../scripts/smoothScroll').then(({ initSmoothScroll }) => {
+            initSmoothScroll();
+          });
+        };
+        if (document.readyState === 'complete') {
+          requestAnimationFrame(startSmoothScroll);
+        } else {
+          window.addEventListener('load', () => requestAnimationFrame(startSmoothScroll), {
+            once: true,
+          });
+        }
+      }
+    </script>
   </body>
 </html>
 

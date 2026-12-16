@@ -15,7 +15,7 @@ import type { APIRoute } from 'astro';
 const pageFiles = import.meta.glob('./**/*.astro');
 
 /** Not a crawlable destination. */
-const EXCLUDE = new Set(['/404']);
+const EXCLUDE = new Set(['/404', '/demo']);
 
 /**
  * Relative weight only — priority is a hint about importance *within this site*,
@@ -30,6 +30,8 @@ const PRIORITY: Record<string, string> = {
   '/contact': '0.7',
   '/about-me': '0.6',
   '/design-systems/lacasa-retreats': '0.6',
+  '/privacy': '0.3',
+  '/terms': '0.3',
 };
 
 function toRoute(filePath: string): string {

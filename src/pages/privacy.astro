@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/story/Section.astro';
+---
+
+<Base
+  title="Privacy Policy"
+  description="Privacy practices for dhruvmishra.in — static portfolio with no advertising trackers, minimal theme preference storage, and optional contact inquiry handling."
+>
+  <main id="content" class="page-shell pb-24">
+    <article class="page-section">
+      <header class="max-w-3xl pb-12">
+        <p class="section-label">Legal</p>
+        <h1 class="hero-title mt-4 text-4xl text-foreground sm:text-5xl">Privacy Policy</h1>
+        <p class="mt-4 text-sm leading-7 text-muted sm:text-base">
+          This site (<span class="text-foreground">dhruvmishra.in</span>) is a static personal
+          portfolio for Dhruv Mishra. It does not run advertising networks, behavioral profiling, or
+          third-party ad pixels.
+        </p>
+      </header>
+
+      <Section eyebrow="01" title="What gets stored in your browser">
+        <p>
+          Switching between light and dark themes saves a single preference key (<code>dm-theme</code>)
+          in your browser’s <code>localStorage</code>. No advertising or cross-site tracking cookies
+          are set by this site.
+        </p>
+      </Section>
+
+      <Section eyebrow="02" title="Contact inquiries">
+        <p>
+          If you submit the inquiry form on <a href="/contact" class="text-accent-text hover:underline">/contact</a>,
+          the details you choose to provide (such as your name, email, and message) are sent to the
+          embedded TinyCRM endpoint solely to respond to your inquiry.
+        </p>
+      </Section>
+
+      <Section eyebrow="03" title="Hosting & edge logs">
+        <p>
+          The site is served as static files through Cloudflare, which processes standard HTTP
+          request metadata (such as IP address and user agent) at the network edge for delivery,
+          security, and aggregate traffic measurement.
+        </p>
+      </Section>
+
+      <Section eyebrow="04" title="External links & contact">
+        <p>
+          Outbound links to LinkedIn, Google Reviews, WhatsApp, or client products are governed by
+          those services’ own privacy policies. To request deletion of an inquiry, reach out via{' '}
+          <a href="/contact" class="text-accent-text hover:underline">the contact page</a>.
+        </p>
+      </Section>
+    </article>
+  </main>
+</Base>

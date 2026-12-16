@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/story/Section.astro';
+---
+
+<Base
+  title="Terms of Use"
+  description="Terms of use for dhruvmishra.in — intellectual property, case-study attributions, and informational disclaimer."
+>
+  <main id="content" class="page-shell pb-24">
+    <article class="page-section">
+      <header class="max-w-3xl pb-12">
+        <p class="section-label">Legal</p>
+        <h1 class="hero-title mt-4 text-4xl text-foreground sm:text-5xl">Terms of Use</h1>
+        <p class="mt-4 text-sm leading-7 text-muted sm:text-base">
+          By accessing <span class="text-foreground">dhruvmishra.in</span>, you agree to the
+          following straightforward terms covering portfolio materials and case studies.
+        </p>
+      </header>
+
+      <Section eyebrow="01" title="Content & intellectual property">
+        <p>
+          Original copy, visual design, case-study write-ups, and site code on{' '}
+          <span class="text-foreground">dhruvmishra.in</span> belong to Dhruv Mishra unless noted
+          otherwise. Client product names and screenshots (such as LaCasa Retreats and Closeroot)
+          are shown strictly to document delivered design and engineering work.
+        </p>
+      </Section>
+
+      <Section eyebrow="02" title="Informational accuracy">
+        <p>
+          Case-study figures, trade-offs, and capabilities reflect work completed as documented at
+          the time of publication and are provided for informational purposes without implied
+          commercial warranties.
+        </p>
+      </Section>
+
+      <Section eyebrow="03" title="Inquiries & engagements">
+        <p>
+          Submitting an inquiry via <a href="/contact" class="text-accent-text hover:underline">/contact</a>{' '}
+          does not create a client relationship until scope and terms are separately agreed in
+          writing.
+        </p>
+      </Section>
+    </article>
+  </main>
+</Base>

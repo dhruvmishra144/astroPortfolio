@@ -5,15 +5,15 @@
  */
 ---
 
-<footer class="page-shell pb-20">
+<footer class="page-shell pb-16">
   <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
     <div class="bento-tile surface-strong gap-6 sm:p-10 lg:col-span-8">
       <span class="chat-icon" role="img" aria-label="Let's connect"></span>
       <div class="space-y-3">
         <p class="section-label">Start a conversation</p>
-        <h3 class="hero-title text-3xl text-balance text-foreground sm:text-4xl">
+        <h2 class="hero-title text-3xl text-balance text-foreground sm:text-4xl">
           Have something complex that needs to ship?
-        </h3>
+        </h2>
         <p class="max-w-2xl text-sm text-muted sm:text-base">
           I take on interface architecture, design systems, and front-end builds — usually where
           the problem is tangled and the team wants one person who can do the thinking and the
@@ -35,5 +35,16 @@
         <span class="hero-title text-2xl text-foreground">Read the resume →</span>
       </a>
     </div>
+  </div>
+
+  <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-xs text-subtle">
+    <span>© {new Date().getFullYear()} Dhruv Mishra · Design Engineer</span>
+    <nav aria-label="Footer" class="flex flex-wrap items-center gap-5">
+      <a href="/about-me" class="hover:text-foreground">About</a>
+      <a href="/resume" class="hover:text-foreground">Resume</a>
+      <a href="/contact" class="hover:text-foreground">Contact</a>
+      <a href="/privacy" class="hover:text-foreground">Privacy</a>
+      <a href="/terms" class="hover:text-foreground">Terms</a>
+    </nav>
   </div>
 </footer>

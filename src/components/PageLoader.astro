@@ -1,0 +1,160 @@
+---
+/**
+ * Translucent frosted-glass transition loader for first load and internal
+ * page/button navigations.
+ *
+ * Uses a translucent backdrop (`backdrop-filter: blur(...)`) derived strictly
+ * from theme tokens (`--background`, `--surface-strong`, `--accent`).
+ * Dismisses right after first paint/load and automatically hides on `pageshow`
+ * so browser back/forward cache (bfcache) restores cleanly.
+ */
+---
+
+<div class="page-loader is-initial" data-page-loader aria-hidden="true">
+  <div class="page-loader__card surface-strong">
+    <span class="page-loader__ring" aria-hidden="true"></span>
+    <span class="page-loader__mark" aria-hidden="true">DM</span>
+  </div>
+</div>
+
+<style>
+  .page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--background) 56%, transparent);
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .page-loader.is-active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Brief frosted-glass veil on initial load that lets content show through
+     translucent glass without blocking pointer events. */
+  .page-loader.is-initial {
+    opacity: 1;
+    pointer-events: none;
+  }
+
+  .page-loader__card {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 4.25rem;
+    height: 4.25rem;
+    border-radius: 1.35rem;
+    background: color-mix(in srgb, var(--surface-strong) 82%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-lifted);
+  }
+
+  .page-loader__ring {
+    position: absolute;
+    inset: 0.45rem;
+    border-radius: 9999px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    animation: page-loader-spin 0.85s linear infinite;
+  }
+
+  .page-loader__mark {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    letter-spacing: -0.03em;
+    color: var(--foreground);
+  }
+
+  @keyframes page-loader-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page-loader {
+      transition: none;
+    }
+
+    .page-loader.is-initial {
+      display: none;
+    }
+
+    .page-loader__ring {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const loader = document.querySelector<HTMLElement>('[data-page-loader]');
+  if (loader) {
+    const dismissInitial = () => {
+      loader.classList.remove('is-initial', 'is-active');
+    };
+
+    if (document.readyState === 'complete') {
+      requestAnimationFrame(() => requestAnimationFrame(dismissInitial));
+    } else {
+      window.addEventListener(
+        'load',
+        () => requestAnimationFrame(dismissInitial),
+        { once: true }
+      );
+      // Failsafe so a slow third-party script never keeps the first-load veil.
+      window.setTimeout(dismissInitial, 420);
+    }
+
+    // Ensure browser back/forward (bfcache) restores without a stuck loader.
+    window.addEventListener('pageshow', dismissInitial);
+
+    // Show translucent frosted loader on programmatic navigations (e.g. CommandPalette).
+    window.addEventListener('beforeunload', () => {
+      loader.classList.remove('is-initial');
+      loader.classList.add('is-active');
+    });
+
+    // Show translucent frosted loader on internal page & button navigation.
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented) return;
+      const mouse = e as MouseEvent;
+      if (mouse.metaKey || mouse.ctrlKey || mouse.shiftKey || mouse.altKey || mouse.button !== 0) {
+        return;
+      }
+
+      const link = (e.target as Element | null)?.closest('a[href]') as HTMLAnchorElement | null;
+      if (!link) return;
+      if (link.target && link.target !== '_self') return;
+      if (link.hasAttribute('download')) return;
+
+      const rawHref = link.getAttribute('href') ?? '';
+      if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) {
+        return;
+      }
+
+      let dest: URL;
+      try {
+        dest = new URL(link.href, window.location.href);
+      } catch {
+        return;
+      }
+
+      if (dest.origin !== window.location.origin) return;
+      if (dest.pathname === window.location.pathname && dest.search === window.location.search) {
+        return;
+      }
+
+      loader.classList.remove('is-initial');
+      loader.classList.add('is-active');
+    });
+  }
+</script>

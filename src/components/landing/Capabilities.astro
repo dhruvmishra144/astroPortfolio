@@ -73,7 +73,7 @@ const { pillars = defaultPillars } = Astro.props;
     instead of a row of equal cards. Spans are positional, so they apply to
     whatever four pillars are passed in.
   */}
-  <div class="grid grid-cols-1 gap-4 sm:grid-cols-6 lg:grid-cols-12">
+  <div data-reveal-children class="grid grid-cols-1 gap-4 sm:grid-cols-6 lg:grid-cols-12">
     {
       pillars.map((pillar, i) => (
         <article

@@ -44,8 +44,12 @@
    */
   const host = document.querySelector<HTMLElement>('[data-flute-shader]');
   const canvas = host?.querySelector<HTMLCanvasElement>('canvas');
+  const isMobile = window.matchMedia('(max-width: 767px)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (host && canvas) {
+  // Keep the lightweight CSS fluted-glass tier on phones and reduced-motion,
+  // reserving the continuous WebGL2 shader for desktop viewports.
+  if (host && canvas && !isMobile && !reducedMotion) {
     const start = () => {
       import('../../scripts/fluteShader')
         .then((m) => m.initFluteShader(canvas, host))
@@ -56,9 +60,9 @@
 
     const afterLoad = () => {
       if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(start, { timeout: 1500 });
+        window.requestIdleCallback(start, { timeout: 4500 });
       } else {
-        window.setTimeout(start, 200);
+        window.setTimeout(start, 1800);
       }
     };
 

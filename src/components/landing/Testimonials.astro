@@ -44,7 +44,7 @@ const tints = ['a', 'b', 'c', 'd'] as const;
 
   {/* Bento: the lead quote is the big tile, the rating sits beside it, and
       each review is its own tile below. */}
-  <div class="grid grid-cols-1 gap-4 sm:grid-cols-6 lg:grid-cols-12">
+  <div data-reveal-children class="grid grid-cols-1 gap-4 sm:grid-cols-6 lg:grid-cols-12">
     <figure class="bento-tile surface-strong justify-between gap-8 sm:col-span-6 lg:col-span-8">
       <blockquote class="hero-title text-balance text-2xl leading-snug text-foreground sm:text-3xl">
         “{lead.quote}”

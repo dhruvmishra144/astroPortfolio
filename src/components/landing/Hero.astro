@@ -139,6 +139,47 @@ const headlineMetric = latest?.metrics[0];
 
   .hero-line-inner {
     display: inline-block;
+    animation: hero-line-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .hero-line:nth-of-type(1) .hero-line-inner { animation-delay: 0.04s; }
+  .hero-line:nth-of-type(2) .hero-line-inner { animation-delay: 0.14s; }
+  .hero-line:nth-of-type(3) .hero-line-inner { animation-delay: 0.24s; }
+
+  /* Keep opacity: 1 so the LCP paragraph paints at FCP with zero render delay. */
+  [data-hero] {
+    animation: hero-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .hero-eyebrow[data-hero] { animation-delay: 0.05s; }
+  .hero-copy p:nth-of-type(1)[data-hero] { animation-delay: 0.12s; }
+  .hero-copy p:nth-of-type(2)[data-hero] { animation-delay: 0.18s; }
+  .hero-copy div[data-hero] { animation-delay: 0.24s; }
+  .hero-latest[data-hero] { animation-delay: 0.28s; }
+
+  @keyframes hero-line-in {
+    from {
+      transform: translate3d(0, 115%, 0);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes hero-rise {
+    from {
+      transform: translate3d(0, 16px, 0);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-line-inner,
+    [data-hero] {
+      animation: none;
+    }
   }
 
   .hero-line-turn {
@@ -242,28 +283,3 @@ const headlineMetric = latest?.metrics[0];
     }
   }
 </style>
-
-<script>
-  import gsap from 'gsap';
-
-  /*
-   * Headline intro: each line slides up through its own mask, staggered, then
-   * the rest of the hero follows via initReveal's [data-hero] pass. Nothing is
-   * hidden in CSS beforehand, so if JS fails or motion is reduced the headline
-   * is simply already there.
-   */
-  const lines = gsap.utils.toArray<HTMLElement>('[data-hero-title] .hero-line-inner');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (lines.length && !reduced) {
-    gsap.from(lines, {
-      yPercent: 115,
-      duration: 1,
-      stagger: 0.12,
-      ease: 'power4.out',
-      delay: 0.05,
-      // Release inline transforms so the finished headline is plain layout.
-      clearProps: 'transform',
-    });
-  }
-</script>

@@ -62,6 +62,9 @@ export function initReveal(options: RevealOptions = {}): void {
       // its border and background arrive first around an empty box and the
       // whole thing reads as a loading glitch.
       if (revealChildrenSelector && el.querySelector(revealChildrenSelector)) return;
+      // If reveal initializes lazily on first scroll, skip sections already in view
+      // so they do not flash from opacity 1 -> 0 -> 1.
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.85) return;
       gsap.fromTo(
         el,
         { autoAlpha: 0, y },
@@ -78,6 +81,7 @@ export function initReveal(options: RevealOptions = {}): void {
 
   if (revealChildrenSelector) {
     gsap.utils.toArray<HTMLElement>(revealChildrenSelector).forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.85) return;
       const children = Array.from(el.children) as HTMLElement[];
       if (!children.length) return;
       gsap.fromTo(

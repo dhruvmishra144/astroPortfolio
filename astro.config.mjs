@@ -10,6 +10,9 @@ export default defineConfig({
   site: 'https://dhruvmishra.in',
   output: 'static',
   trailingSlash: 'ignore',
+  build: {
+    inlineStylesheets: 'always',
+  },
   integrations: [svelte()],
   vite: {
     plugins: [tailwindcss()],

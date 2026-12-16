@@ -1,29 +1,34 @@
 import type { APIRoute } from 'astro';
-import { resumeProfile, competencies, roles } from '../data/resume';
+import { projects } from '../data/projects';
+import { competencies, education, resumeProfile, roles } from '../data/resume';
+import { clientQuote, googleRating, googleReviews } from '../data/reviews';
 
 /**
  * llms.txt — a curated, machine-readable map of this site.
  *
- * Honest status: this is a community convention, not a standard. No major AI
- * provider has committed to reading it in production, and Google's own AI
- * guidance says it is not needed for AI Overviews or AI Mode. Anthropic does
- * recommend it for agent readability, and OpenAI publishes them for its own
- * SDKs. So: cheap, low risk, useful to agents, and not a search lever. It is
- * here on that basis and should not be expected to produce traffic.
- *
- * Generated from src/data/resume.ts for the same reason as the JSON-LD — a
- * hand-maintained second copy of the facts eventually contradicts the first.
+ * Generated from src/data/* so it never contradicts rendered pages.
  */
 
 export const GET: APIRoute = ({ site }) => {
   const origin = site!.origin;
   const current = roles.filter((r) => r.current);
+  const past = roles.filter((r) => !r.current);
 
   const body = `# ${resumeProfile.name} — Design Engineer
 
 > ${resumeProfile.summary}
 
 Based in ${resumeProfile.location}. Works with clients globally.
+
+## Identity & disambiguation
+
+- Full name: ${resumeProfile.name}
+- Primary role: Design Engineer (interface architecture, design systems, and React/Next.js/TypeScript production front-end)
+- Location: ${resumeProfile.location}
+- Education: ${education.map((e) => `${e.credential}, ${e.school} (${e.period})`).join('; ')}
+- Career timeline:
+${[...current, ...past].map((r) => `  - ${r.role}, ${r.company} (${r.period}, ${r.location})`).join('\n')}
+- Disambiguation: This Dhruv Mishra is a Design Engineer in Faridabad, Delhi NCR, India (Hexaview Technologies, Axtechnosoft/Aonflow, DAX Software Solutions, Independent Product Studio; builder of LaCasa Retreats and Closeroot) — distinct from other software engineers or academic researchers sharing the name.
 
 ## What "Design Engineer" means here
 
@@ -41,10 +46,23 @@ spec.
 - [Resume](${origin}/resume): Full work history, competencies, education, certifications.
 - [About](${origin}/about-me): Personal context — not professional claims.
 - [Contact](${origin}/contact): How to start a conversation.
+- [Privacy Policy](${origin}/privacy): Static privacy disclosures.
+- [Terms of Use](${origin}/terms): Portfolio terms and intellectual property notice.
 
-## Current engagements
+## Shipped products & verified outcomes
 
-${current.map((r) => `- ${r.role}, ${r.company} (${r.period}) — ${r.headline}`).join('\n')}
+${projects
+  .map(
+    (p) =>
+      `### ${p.title} (${p.status})\n- Category: ${p.category} · ${p.categorySub}\n- Outcome: ${p.outcome}\n- Metrics: ${p.metrics.map((m) => `${m.value} ${m.label}`).join(' · ')}\n- Case study: ${origin}${p.href}`
+  )
+  .join('\n\n')}
+
+## Attributed client & Google reviews (${googleRating.value}★ ${googleRating.label}: ${googleRating.href})
+
+${[clientQuote, ...googleReviews]
+  .map((r) => `- "${r.quote}" — ${r.name}${r.context ? ` (${r.context})` : ''}`)
+  .join('\n')}
 
 ## Capabilities
 

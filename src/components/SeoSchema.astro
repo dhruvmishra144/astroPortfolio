@@ -14,11 +14,19 @@
  *  - No `datePublished` on the case study. I have no reliable publication date
  *    and an invented one is a lie a crawler will happily index.
  *
- * The Person and WebSite nodes carry stable @ids and are emitted on every page,
- * so crawlers consolidate them into one entity rather than seeing a new person
- * per URL.
+ * The Person, ProfessionalService, and WebSite nodes carry stable @ids and are
+ * emitted on every page, so crawlers consolidate them into one entity rather
+ * than seeing a new person per URL.
  */
-import { resumeProfile, competencies, education } from '../data/resume';
+import {
+  awards,
+  certifications,
+  competencies,
+  education,
+  resumeProfile,
+  roles,
+} from '../data/resume';
+import { clientQuote, googleReviews } from '../data/reviews';
 import { socialLinks } from '../data/socialLinks';
 
 interface Props {
@@ -31,13 +39,21 @@ const { work } = Astro.props;
 const site = Astro.site!.origin;
 const personId = `${site}/#person`;
 const siteId = `${site}/#website`;
+const serviceId = `${site}/#service`;
 
 // sameAs is for identity profiles only. The WhatsApp entry in socialLinks is a
 // contact channel with a phone number in the query string — not an identity,
 // and not something to hand a crawler in machine-readable form.
 const profiles = socialLinks
-  .filter((l) => l.name === 'LinkedIn' || l.name === 'Google')
+  .filter((l) => l.name === 'LinkedIn' || l.name === 'Google' || l.name === 'Instagram')
   .map((l) => l.href);
+
+const address = {
+  '@type': 'PostalAddress',
+  addressLocality: 'Faridabad',
+  addressRegion: 'Delhi NCR',
+  addressCountry: 'IN',
+};
 
 const person = {
   '@type': 'Person',
@@ -47,17 +63,53 @@ const person = {
   image: new URL('/avatar.webp', site).href,
   jobTitle: 'Design Engineer',
   description: resumeProfile.summary,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Faridabad',
-    addressRegion: 'Delhi NCR',
-    addressCountry: 'IN',
+  disambiguatingDescription:
+    'Design Engineer in Faridabad, Delhi NCR, India (B.Tech CSE, Lingaya’s Vidyapeeth 2011–2015; Hexaview Technologies 2016–2021; Axtechnosoft/Aonflow 2021–2026; DAX Software Solutions & Independent Product Studio 2026–present; solo builder of LaCasa Retreats and Closeroot). Distinct from other software engineers or academic researchers named Dhruv Mishra.',
+  hasOccupation: {
+    '@type': 'Occupation',
+    name: 'Design Engineer',
+    occupationLocation: { '@type': 'Country', name: 'India' },
   },
+  worksFor: roles
+    .filter((r) => r.current)
+    .map((r) => ({ '@type': 'Organization', name: r.company })),
+  address,
   sameAs: profiles,
   knowsAbout: competencies.flatMap((g) => g.items),
   alumniOf: education.map((e) => ({
     '@type': 'CollegeOrUniversity',
     name: e.school,
+  })),
+  hasCredential: certifications.map((c) => ({
+    '@type': 'EducationalOccupationalCredential',
+    name: c.name,
+    recognizedBy: { '@type': 'Organization', name: c.issuer },
+  })),
+  award: awards.map((a) => `${a.name} — ${a.issuer} (${a.date})`),
+};
+
+const service = {
+  '@type': 'ProfessionalService',
+  '@id': serviceId,
+  name: `${resumeProfile.name} — Design Engineering`,
+  url: site,
+  logo: new URL('/icon.png', site).href,
+  image: new URL('/og.png', site).href,
+  description: resumeProfile.summary,
+  founder: { '@id': personId },
+  address,
+  areaServed: 'Worldwide',
+  sameAs: profiles,
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'project inquiries',
+    url: `${site}/contact`,
+  },
+  review: [clientQuote, ...googleReviews].map((r) => ({
+    '@type': 'Review',
+    author: { '@type': 'Person', name: r.name },
+    reviewBody: r.quote,
+    publisher: { '@type': 'Organization', name: r.source === 'Google' ? 'Google' : 'LaCasa Retreats' },
   })),
 };
 
@@ -70,10 +122,30 @@ const website = {
   publisher: { '@id': personId },
 };
 
-const graph: Record<string, unknown>[] = [person, website];
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
+
+const schemas: Record<string, unknown>[] = [
+  { '@context': 'https://schema.org', ...person },
+  { '@context': 'https://schema.org', ...service },
+  { '@context': 'https://schema.org', ...website },
+];
+
+if (isHome) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    '@id': `${site}/#profilepage`,
+    url: site,
+    name: `${resumeProfile.name} — Design Engineer`,
+    description: resumeProfile.summary,
+    mainEntity: { '@id': personId },
+    isPartOf: { '@id': siteId },
+  });
+}
 
 if (work) {
-  graph.push({
+  schemas.push({
+    '@context': 'https://schema.org',
     '@type': 'CreativeWork',
     '@id': `${work.url}#work`,
     name: work.name,
@@ -83,7 +155,8 @@ if (work) {
     creator: { '@id': personId },
     isPartOf: { '@id': siteId },
   });
-  graph.push({
+  schemas.push({
+    '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Work', item: site },
@@ -91,8 +164,8 @@ if (work) {
     ],
   });
 }
-
-const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 ---
 
-<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+{schemas.map((schema) => (
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+))}

@@ -63,7 +63,7 @@ const spans = [
     then the stack tile and a resume link tile close the row. Value-first, as
     StatRow does, so a number is never read caption-first.
   */}
-  <div class="grid grid-cols-1 gap-4 sm:grid-cols-6 lg:grid-cols-12">
+  <div data-reveal-children class="grid grid-cols-1 gap-4 sm:grid-cols-6 lg:grid-cols-12">
     {
       metrics.map((metric, i) => (
         <div

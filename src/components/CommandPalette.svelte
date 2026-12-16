@@ -9,6 +9,8 @@
    */
   import { onMount, tick } from 'svelte';
 
+  let { initialOpen = false }: { initialOpen?: boolean } = $props();
+
   type Command = { id: string; label: string; hint: string; group: string; run: () => void };
 
   const go = (href: string) => () => (window.location.href = href);
@@ -46,7 +48,16 @@
       label: 'WhatsApp',
       hint: 'EXT',
       group: 'Connect',
-      run: ext('https://api.whatsapp.com/send?phone=918376848843'),
+      run: ext(
+        'https://api.whatsapp.com/send?phone=918376848843&text=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20services'
+      ),
+    },
+    {
+      id: 'instagram',
+      label: 'Instagram',
+      hint: 'EXT',
+      group: 'Connect',
+      run: ext('https://www.instagram.com/dhruv.mishra144/'),
     },
   ];
 
@@ -130,6 +141,7 @@
       show();
     };
     openers.forEach((el) => el.addEventListener('click', openHandler));
+    if (initialOpen) show();
     return () => {
       window.removeEventListener('keydown', onKeydown);
       openers.forEach((el) => el.removeEventListener('click', openHandler));

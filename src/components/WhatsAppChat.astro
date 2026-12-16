@@ -1,0 +1,405 @@
+---
+import Icon from './Icon.astro';
+
+const WHATSAPP_PHONE = '918376848843';
+const DEFAULT_MESSAGE = 'Hi, I would like to know more about services';
+const DEFAULT_HREF = `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(DEFAULT_MESSAGE)}`;
+
+const quickPrompts = [
+  {
+    label: 'Services & availability',
+    text: 'Hi, I would like to know more about services',
+  },
+  {
+    label: 'Design system',
+    text: 'Hi Dhruv, I would like to discuss a design system build.',
+  },
+  {
+    label: 'Product & front-end',
+    text: 'Hi Dhruv, I have a product and front-end build in mind.',
+  },
+];
+---
+
+<div class="wa-widget" data-wa-widget data-phone={WHATSAPP_PHONE} data-default-msg={DEFAULT_MESSAGE}>
+  <div
+    id="wa-chat-panel"
+    class="wa-panel surface-strong"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="wa-chat-title"
+    hidden
+  >
+    <div class="wa-header">
+      <div class="wa-profile">
+        <img
+          src="/avatar.webp"
+          alt=""
+          width="40"
+          height="40"
+          loading="lazy"
+          decoding="async"
+          class="wa-avatar"
+        />
+        <div>
+          <p id="wa-chat-title" class="wa-name">Dhruv Mishra</p>
+          <p class="wa-status">Replies directly on WhatsApp</p>
+        </div>
+      </div>
+      <button type="button" class="wa-close" data-wa-close aria-label="Close WhatsApp chat">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M18 6 6 18M6 6l12 12"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <div class="wa-body">
+      <div class="wa-bubble wa-bubble--bot">
+        Hi — working on a product, design system, or front-end build? Pick a topic or type your
+        message below to open a direct WhatsApp chat.
+      </div>
+
+      <div class="wa-prompts" role="group" aria-label="Quick message topics">
+        {
+          quickPrompts.map((prompt) => (
+            <button type="button" class="wa-prompt" data-wa-prompt={prompt.text}>
+              {prompt.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="wa-bubble wa-bubble--user" data-wa-preview hidden></div>
+    </div>
+
+    <form class="wa-form" data-wa-form>
+      <label for="wa-chat-input" class="sr-only">Message for WhatsApp</label>
+      <input
+        id="wa-chat-input"
+        type="text"
+        class="wa-input"
+        value={DEFAULT_MESSAGE}
+        placeholder={DEFAULT_MESSAGE}
+        autocomplete="off"
+      />
+      <button type="submit" class="wa-send">
+        <Icon name="whatsapp-fill" class="text-base" />
+        <span>Send</span>
+      </button>
+    </form>
+
+    <div class="wa-footer">
+      <a href={DEFAULT_HREF} target="_blank" rel="noopener noreferrer" class="wa-direct-link">
+        Open WhatsApp directly ↗
+      </a>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="wa-trigger card-lift"
+    data-wa-toggle
+    aria-expanded="false"
+    aria-controls="wa-chat-panel"
+  >
+    <Icon name="whatsapp-fill" class="text-lg" />
+    <span>Chat on WhatsApp</span>
+  </button>
+</div>
+
+<style>
+  .wa-widget {
+    position: fixed;
+    right: clamp(1rem, 3vw, 1.5rem);
+    bottom: clamp(1rem, 3vw, 1.5rem);
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+  }
+
+  .wa-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    padding: 0.65rem 1.15rem;
+    border-radius: 9999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    border: 1px solid var(--accent);
+    box-shadow: var(--shadow-lifted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .wa-panel {
+    width: min(calc(100vw - 2rem), 22.5rem);
+    border-radius: 1.35rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-lifted);
+    animation: wa-in 180ms ease-out;
+  }
+
+  @keyframes wa-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0) scale(0.98);
+    }
+  }
+
+  .wa-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .wa-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .wa-avatar {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+  }
+
+  .wa-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .wa-status {
+    font-size: 0.72rem;
+    opacity: 0.9;
+  }
+
+  .wa-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--on-accent);
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+
+  .wa-close:hover {
+    border-color: var(--on-accent);
+  }
+
+  .wa-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: var(--tint-a);
+  }
+
+  .wa-bubble {
+    max-width: 92%;
+    padding: 0.7rem 0.85rem;
+    border-radius: 1rem;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .wa-bubble--bot {
+    align-self: flex-start;
+    background: var(--surface-strong);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    border-top-left-radius: 0.25rem;
+  }
+
+  .wa-bubble--user {
+    align-self: flex-end;
+    background: var(--accent);
+    color: var(--on-accent);
+    border-top-right-radius: 0.25rem;
+  }
+
+  .wa-prompts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .wa-prompt {
+    padding: 0.4rem 0.7rem;
+    border-radius: 9999px;
+    background: var(--surface-strong);
+    color: var(--accent-text);
+    border: 1px solid var(--border-strong);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .wa-prompt:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .wa-form {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border-top: 1px solid var(--border);
+    background: var(--surface-strong);
+  }
+
+  .wa-input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.55rem 0.75rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border-strong);
+    background: var(--tint-a);
+    color: var(--foreground);
+    font-size: 0.82rem;
+  }
+
+  .wa-input:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .wa-send {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 38px;
+    padding: 0.5rem 0.9rem;
+    border-radius: 9999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .wa-footer {
+    padding: 0 0.85rem 0.7rem;
+    background: var(--surface-strong);
+    text-align: right;
+  }
+
+  .wa-direct-link {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent-text);
+  }
+
+  .wa-direct-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (pointer: coarse) {
+    .wa-close,
+    .wa-prompt,
+    .wa-send {
+      min-height: 44px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wa-panel {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const widget = document.querySelector<HTMLElement>('[data-wa-widget]');
+  if (widget) {
+    const phone = widget.dataset.phone ?? '918376848843';
+    const defaultMsg = widget.dataset.defaultMsg ?? 'Hi, I would like to know more about services';
+    const panel = widget.querySelector<HTMLElement>('#wa-chat-panel');
+    const toggle = widget.querySelector<HTMLButtonElement>('[data-wa-toggle]');
+    const closeBtn = widget.querySelector<HTMLButtonElement>('[data-wa-close]');
+    const form = widget.querySelector<HTMLFormElement>('[data-wa-form]');
+    const input = widget.querySelector<HTMLInputElement>('#wa-chat-input');
+    const preview = widget.querySelector<HTMLElement>('[data-wa-preview]');
+    const prompts = widget.querySelectorAll<HTMLButtonElement>('[data-wa-prompt]');
+
+    const setOpen = (open: boolean) => {
+      if (!panel || !toggle) return;
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        input?.focus();
+      }
+    };
+
+    const sendToWhatsApp = (text: string) => {
+      const message = text.trim() || defaultMsg;
+      const url = `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    };
+
+    toggle?.addEventListener('click', () => {
+      setOpen(Boolean(panel?.hidden));
+    });
+
+    closeBtn?.addEventListener('click', () => {
+      setOpen(false);
+      toggle?.focus();
+    });
+
+    prompts.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const text = btn.dataset.waPrompt ?? defaultMsg;
+        if (input) input.value = text;
+        if (preview) {
+          preview.textContent = text;
+          preview.hidden = false;
+        }
+        input?.focus();
+      });
+    });
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const msg = input?.value ?? defaultMsg;
+      if (preview && msg.trim()) {
+        preview.textContent = msg.trim();
+        preview.hidden = false;
+      }
+      sendToWhatsApp(msg);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && panel && !panel.hidden) {
+        setOpen(false);
+        toggle?.focus();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (panel && !panel.hidden && !widget.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    });
+  }
+</script>
