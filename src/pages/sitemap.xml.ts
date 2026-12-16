@@ -15,7 +15,7 @@ import type { APIRoute } from 'astro';
 const pageFiles = import.meta.glob('./**/*.astro');
 
 /** Not a crawlable destination. */
-const EXCLUDE = new Set(['/404', '/demo']);
+const EXCLUDE = new Set(['/404']);
 
 /**
  * Relative weight only — priority is a hint about importance *within this site*,
