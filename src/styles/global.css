@@ -24,72 +24,66 @@
 
 :root,
 [data-theme='light'] {
-  --background: #fbfdfe;
-  --foreground: #0b1a2b;
-  --muted: #3c536e;
-  /* #64748b measured 4.29:1 on the pastel tints — just short of AA for the
-     11-12px captions this token is mostly used for. */
-  --subtle: #55647a;
+  --background: #fcfbfa;
+  --foreground: #141210;
+  --muted: #4a443e;
+  /* Warm pewter-ash: clears AA even on the warm champagne pastel tints. */
+  --subtle: #686058;
 
-  --surface: rgba(255, 255, 255, 0.72);
+  --surface: rgba(255, 255, 255, 0.78);
   --surface-strong: #ffffff;
-  --border: rgba(11, 26, 43, 0.1);
-  --border-strong: rgba(11, 26, 43, 0.14);
-  --shadow-elevated: 0 20px 60px rgba(11, 26, 43, 0.09);
-  --shadow-lifted: 0 30px 78px rgba(11, 26, 43, 0.15);
+  --border: rgba(20, 18, 16, 0.1);
+  --border-strong: rgba(20, 18, 16, 0.16);
+  --shadow-elevated: 0 20px 60px rgba(20, 18, 16, 0.08);
+  --shadow-lifted: 0 30px 78px rgba(20, 18, 16, 0.14);
 
-  /* Light mode is denim-led, dark is cyan-led — neighbouring blues, so the two
-     themes read as one family rather than as opposites.
-     One token does fill and text: denim #1560bd clears AA both ways, so a
-     brighter blue is not needed (and would not pass).
-       on canvas ~6.0:1 · on white ~6.1:1 · white label on fill ~6.1:1 */
-  --accent: #1560bd;
-  --accent-text: #1560bd;
-  --accent-soft: rgba(21, 96, 189, 0.1);
-  --on-accent: #ffffff;
+  /* Silver & Antique Gold palette: #b09030 anchors fills, rules, and dark mode
+     accents; --on-accent (#141210) clears 6.1:1 on #b09030. On light surfaces,
+     --accent-text (#786018) deepens the antique gold to clear 5.5:1+ AA. */
+  --accent: #b09030;
+  --accent-text: #786018;
+  --accent-soft: rgba(176, 144, 48, 0.14);
+  --on-accent: #141210;
 
-  /* The second signal colour, for "what I'd do differently" markers. It exists
-     as a token because a raw Tailwind rose-300 was being used inline: far too
-     pale to read on a light surface, and outside the palette entirely. One
-     colour, one meaning — this one never means "good". */
-  --accent-caution: #be123c;
-  --accent-caution-soft: rgba(190, 18, 60, 0.14);
+  /* Distinct crimson signal for "what I'd do differently" markers so caution
+     never reads as the gold brand accent. */
+  --accent-caution: #9f1239;
+  --accent-caution-soft: rgba(159, 18, 57, 0.13);
 
-  /* Pastel card tints: colourful but subtle. Collapse to one surface on dark. */
-  --tint-a: #ecf3fc;
-  --tint-b: #f2f2fb;
-  --tint-c: #eef5fa;
-  --tint-d: #f4f7fb;
+  /* Silver & warm champagne card tints. Collapse to one surface on dark. */
+  --tint-a: #f3f4f6;
+  --tint-b: #f8f5ec;
+  --tint-c: #f1f3f6;
+  --tint-d: #f7f5ef;
 
-  --grid-ink: rgba(11, 26, 43, 0.055);
-  --grid-opacity: 0.5;
+  --grid-ink: rgba(20, 18, 16, 0.05);
+  --grid-opacity: 0.48;
 
-  /* Atmosphere. Orange is the complement of the cyan accent, so warming the
-     canvas is what stops a white page reading as washed out. Static positions
-     only — no drift, no parallax. */
-  --aurora-1: 21, 96, 189;    /* denim, anchors top-left */
-  --aurora-2: 96, 165, 225;   /* soft sky blue */
-  --aurora-3: 234, 200, 140;  /* faint warm sand, keeps it from reading clinical */
-  --aurora-a1: 0.13;
-  --aurora-a2: 0.11;
+  /* Atmosphere: antique gold + cool brushed silver + warm gold mist.
+     Static positions only — no drift, no parallax. */
+  --aurora-1: 176, 144, 48;    /* antique gold #B09030 */
+  --aurora-2: 168, 178, 192;   /* brushed mineral silver */
+  --aurora-3: 212, 180, 78;    /* warm gold veil */
+  --aurora-a1: 0.11;
+  --aurora-a2: 0.14;
   --aurora-a3: 0.09;
   --aurora-wrap-opacity: 0.85;
 
-  --cmdk-scrim: rgba(11, 26, 43, 0.38);
-  --selection-bg: rgba(21, 96, 189, 0.18);
-  --selection-fg: #0a2447;
-  --ring-inner: rgba(21, 96, 189, 0.45);
-  --ring-outer: rgba(255, 255, 255, 0.9);
+  --cmdk-scrim: rgba(20, 18, 16, 0.42);
+  --selection-bg: rgba(176, 144, 48, 0.22);
+  --selection-fg: #141210;
+  --ring-inner: rgba(176, 144, 48, 0.55);
+  --ring-outer: rgba(255, 255, 255, 0.92);
 
   --body-bg:
-    radial-gradient(52% 42% at 6% 3%, rgba(21, 96, 189, 0.1), transparent 68%),
-    radial-gradient(46% 38% at 92% 12%, rgba(96, 165, 225, 0.1), transparent 70%),
-    radial-gradient(58% 48% at 78% 97%, rgba(234, 200, 140, 0.09), transparent 72%),
-    linear-gradient(180deg, #ffffff 0%, #fbfdfe 48%, #f3f7fc 100%);
+    radial-gradient(52% 42% at 6% 3%, rgba(168, 178, 192, 0.12), transparent 68%),
+    radial-gradient(46% 38% at 92% 12%, rgba(176, 144, 48, 0.1), transparent 70%),
+    radial-gradient(58% 48% at 78% 97%, rgba(212, 180, 78, 0.09), transparent 72%),
+    linear-gradient(180deg, #ffffff 0%, #fcfbfa 48%, #f4f2ef 100%);
   --panel-bg:
-    radial-gradient(46% 40% at 8% 0%, rgba(21, 96, 189, 0.08), transparent 68%),
-    radial-gradient(44% 36% at 92% 8%, rgba(96, 165, 225, 0.09), transparent 70%),
-    linear-gradient(180deg, #ffffff 0%, #fbfdfe 50%, #f3f7fc 100%);
+    radial-gradient(46% 40% at 8% 0%, rgba(168, 178, 192, 0.1), transparent 68%),
+    radial-gradient(44% 36% at 92% 8%, rgba(176, 144, 48, 0.09), transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, #fcfbfa 50%, #f4f2ef 100%);
 }
 
 /* `.band-dark` shares this block rather than copying the values: a single
@@ -97,57 +91,57 @@
    subtree instead of <html>. Two copies of these hexes would drift. */
 [data-theme='dark'],
 .band-dark {
-  --background: #050816;
-  --foreground: #e6eef8;
-  --muted: #cbd5e1;
-  --subtle: #94a3b8;
+  --background: #070709;
+  --foreground: #f4f4f6;
+  --muted: #cbd0d8;
+  --subtle: #9399a5;
 
-  --surface: rgba(8, 15, 28, 0.72);
-  --surface-strong: rgba(10, 18, 33, 0.88);
-  --border: rgba(148, 163, 184, 0.18);
-  --border-strong: rgba(148, 163, 184, 0.22);
-  --shadow-elevated: 0 28px 90px rgba(2, 8, 23, 0.38);
-  --shadow-lifted: 0 36px 110px rgba(2, 8, 23, 0.55);
+  --surface: rgba(16, 16, 20, 0.76);
+  --surface-strong: rgba(20, 20, 25, 0.9);
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --shadow-elevated: 0 28px 90px rgba(0, 0, 0, 0.48);
+  --shadow-lifted: 0 36px 110px rgba(0, 0, 0, 0.65);
 
-  --accent: #4dd7ff;
-  --accent-text: #67e8f9;
-  --accent-soft: rgba(77, 215, 255, 0.12);
-  --on-accent: #04202a;
+  --accent: #b09030;
+  --accent-text: #d4b44e;
+  --accent-soft: rgba(176, 144, 48, 0.18);
+  --on-accent: #141210;
 
-  /* Keeps the rose the dark theme already used, now as a token. */
+  /* Keeps the rose caution signal on dark. */
   --accent-caution: #fda4af;
-  --accent-caution-soft: rgba(253, 164, 175, 0.4);
+  --accent-caution-soft: rgba(253, 164, 175, 0.35);
 
-  --tint-a: rgba(8, 15, 28, 0.72);
-  --tint-b: rgba(8, 15, 28, 0.72);
-  --tint-c: rgba(8, 15, 28, 0.72);
-  --tint-d: rgba(8, 15, 28, 0.72);
+  --tint-a: rgba(16, 16, 20, 0.76);
+  --tint-b: rgba(16, 16, 20, 0.76);
+  --tint-c: rgba(16, 16, 20, 0.76);
+  --tint-d: rgba(16, 16, 20, 0.76);
 
-  --grid-ink: rgba(255, 255, 255, 0.03);
+  --grid-ink: rgba(255, 255, 255, 0.035);
   --grid-opacity: 0.18;
 
-  --aurora-1: 34, 211, 238;   /* electric cyan, anchors top-left */
-  --aurora-2: 124, 58, 237;   /* deep violet */
-  --aurora-3: 13, 148, 136;   /* teal */
-  --aurora-a1: 0.34;
-  --aurora-a2: 0.26;
-  --aurora-a3: 0.22;
-  --aurora-wrap-opacity: 0.9;
+  --aurora-1: 176, 144, 48;    /* antique gold #B09030 */
+  --aurora-2: 148, 163, 184;   /* brushed silver */
+  --aurora-3: 130, 105, 28;    /* deep burnished gold */
+  --aurora-a1: 0.18;
+  --aurora-a2: 0.16;
+  --aurora-a3: 0.14;
+  --aurora-wrap-opacity: 0.88;
 
-  --cmdk-scrim: rgba(2, 6, 16, 0.66);
-  --selection-bg: rgba(77, 215, 255, 0.28);
+  --cmdk-scrim: rgba(4, 4, 6, 0.72);
+  --selection-bg: rgba(176, 144, 48, 0.3);
   --selection-fg: #ffffff;
-  --ring-inner: rgba(34, 211, 238, 0.35);
-  --ring-outer: rgba(8, 15, 28, 0.7);
+  --ring-inner: rgba(176, 144, 48, 0.5);
+  --ring-outer: rgba(16, 16, 20, 0.8);
 
   --body-bg:
-    radial-gradient(55% 45% at 5% 2%, rgba(34, 211, 238, 0.2), transparent 66%),
-    radial-gradient(50% 42% at 90% 14%, rgba(124, 58, 237, 0.16), transparent 70%),
-    radial-gradient(58% 50% at 74% 96%, rgba(13, 148, 136, 0.14), transparent 72%),
-    linear-gradient(180deg, #050816 0%, #070e1c 50%, #03050d 100%);
+    radial-gradient(55% 45% at 5% 2%, rgba(148, 163, 184, 0.13), transparent 66%),
+    radial-gradient(50% 42% at 90% 14%, rgba(176, 144, 48, 0.12), transparent 70%),
+    radial-gradient(58% 50% at 74% 96%, rgba(130, 105, 28, 0.1), transparent 72%),
+    linear-gradient(180deg, #070709 0%, #0b0c10 50%, #050507 100%);
   --panel-bg:
-    radial-gradient(ellipse at 50% -20%, rgba(77, 215, 255, 0.16), transparent 56%),
-    linear-gradient(180deg, #050816 0%, #07111d 48%, #04070e 100%);
+    radial-gradient(ellipse at 50% -20%, rgba(176, 144, 48, 0.12), transparent 56%),
+    linear-gradient(180deg, #070709 0%, #0b0c10 48%, #050507 100%);
 }
 
 /* `inline` is load-bearing: without it Tailwind snapshots the token value at
@@ -234,10 +228,10 @@
     z-index: -1;
   }
 
-  /* The homepage hero has its own backdrop (fluted glass over a blob), so the
-     page-wide line grid stands down there rather than fighting the flutes. If
-     :has() is unsupported the grid simply shows, which is ugly but not broken. */
-  body:has(.hero-flutes)::before {
+  /* The homepage hero has its own full-bleed canvas backdrop, so the
+     page-wide line grid stands down there. If :has() is unsupported the grid
+     simply shows, which is ugly but not broken. */
+  body:has(.hero-stage)::before {
     display: none;
   }
 

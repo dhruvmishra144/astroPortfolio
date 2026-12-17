@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/landing/Hero.astro';
-import HeroFlutes from '../components/landing/HeroFlutes.astro';
 import ProjectGrid from '../components/landing/ProjectGrid.astro';
 import Capabilities from '../components/landing/Capabilities.astro';
 import ProofBand from '../components/landing/ProofBand.astro';
@@ -11,16 +10,16 @@ import AboutTeaser from '../components/landing/AboutTeaser.astro';
 ---
 
 <Base description="Design Engineer for complex SaaS, AI and data products. Ten years designing the interface and shipping the production front-end that runs it.">
-  {/* Outside <main>: edge-to-edge, so it must not sit inside the clipped shell. */}
-  <HeroFlutes />
-  <main id="content" class="page-shell overflow-x-clip pb-24">
+  <main id="content" class="overflow-x-clip pb-24">
     <Hero />
-    <ProjectGrid />
-    <Capabilities />
-    <ProofBand />
-    <ExperienceTimeline />
-    <Testimonials />
-    <AboutTeaser />
+    <div class="page-shell">
+      <ProjectGrid />
+      <Capabilities />
+      <ProofBand />
+      <ExperienceTimeline />
+      <Testimonials />
+      <AboutTeaser />
+    </div>
   </main>
 </Base>
 

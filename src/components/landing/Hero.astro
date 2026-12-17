@@ -1,135 +1,227 @@
 ---
 /**
- * Landing hero — editorial composition.
+ * Landing hero — 2-beat ScrollTrigger WebP frame sequence.
  *
- * The claim is unchanged: "I design complex software, then I build it" is the
- * Design Engineer position, and the copy under it is the existing copy. What
- * changed is composition. The old hero centred everything at one scale, which
- * is the default SaaS shape. This one is left-aligned and type-led:
+ * Restructured around the dual-theme 5-second camera-orbit sequence
+ * (public/hero/day/f-001..090.webp for light, public/hero/night/f-001..090.webp
+ * for dark):
  *
- *  - the h1 is the visual. It is set large and broken on purpose into three
- *    lines, with the last line ("then I build it.") stepped in and set in the
- *    accent, so the sentence's turn — design, *then* build — is something you
- *    see, not just read;
- *  - a hairline rule splits the screen into the claim above and the evidence
- *    below, on an asymmetric 7/5 split rather than a centred stack;
- *  - the evidence is one real fact, pulled from src/data/projects.ts rather
- *    than retyped, so the hero can never claim a number the case study does
- *    not. If that data changes, this follows it.
- *
- * Deliberately not numbered 01/02/03: Capabilities.astro explains why this
- * site avoids sequence markers. The backdrop (fluted glass over one blob) is
- * HeroFlutes.astro, rendered by the page rather than here because it runs edge
- * to edge and this section sits inside the clipped page container.
+ *  - Desktop (>= 768px): a ~230svh scroll runway with a 100svh sticky viewport.
+ *    - Beat 1 (0% -> 44% scroll): eyebrow, flush-left 3-line display headline,
+ *      positioning copy, and CTAs sit cleanly in the open sky on the left half
+ *      while the portrait holds the right half; fades up and out as the camera
+ *      orbits behind the subject's shoulder.
+ *    - Beat 2 (54% -> 80% scroll): as the rooftop terrace and city skyline open
+ *      up, the "Latest shipped" proof card reveals in the lower-left before
+ *      releasing smoothly into #work.
+ *  - Mobile (< 768px): stacks a sticky 16:9 canvas stage cleanly above the
+ *    editorial copy and "Latest shipped" block so neither the portrait nor the
+ *    headline is cropped or obscured.
+ *  - prefers-reduced-motion: loads only frame 001 and renders both beats statically.
  */
 import { projects } from '../../data/projects';
 
 const latest = projects.find((p) => p.featured) ?? projects[0];
 const headlineMetric = latest?.metrics[0];
+const FRAME_COUNT = 90;
 ---
 
-<section class="page-section hero relative">
-  <p data-hero class="hero-eyebrow">
-    <span>India · Working globally · Open for 2026</span>
-  </p>
+<section class="hero-stage relative" data-hero-stage data-frame-count={FRAME_COUNT}>
+  <div class="hero-viewport">
+    {/* First-frame LCP posters per theme, hidden once the canvas draws frame 0. */}
+    <img
+      src="/hero/day/f-001.webp"
+      alt=""
+      width="1280"
+      height="720"
+      fetchpriority="high"
+      decoding="async"
+      aria-hidden="true"
+      class="hero-poster hero-poster--day"
+    />
+    <img
+      src="/hero/night/f-001.webp"
+      alt=""
+      width="1280"
+      height="720"
+      decoding="async"
+      aria-hidden="true"
+      class="hero-poster hero-poster--night"
+    />
 
-  {/*
-    No font-weight class on the h1: Paytone One ships a single 400 cut, so a
-    weight utility would render identically and only mislead the next reader.
-    The outer spans are block-level masks for the deliberate line breaks; the
-    whitespace between them keeps the heading's text content reading as one
-    sentence. Each line's inner span is what the GSAP intro slides up through
-    its mask (see the script below). No data-hero on the h1 itself: the lines
-    animate individually, so the block must not also fade as one.
-  */}
-  <h1 class="hero-title" data-hero-title>
-    <span class="hero-line"><span class="hero-line-inner">I design</span></span>{' '}
-    <span class="hero-line"><span class="hero-line-inner">complex software,</span></span>{' '}
-    <span class="hero-line hero-line-turn"><span class="hero-line-inner">then I build it.</span></span>
-  </h1>
+    <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
+    <div class="hero-scrim" aria-hidden="true"></div>
 
-  <div class="hero-lower">
-    <div class="hero-copy">
-      <p data-hero class="text-base text-muted sm:text-lg">
-        Design Engineer. Interface architecture, design systems, and the production front-end
-        that ships them.
-      </p>
+    <div class="hero-overlay page-shell">
+      <div class="hero-beat1" data-hero-beat1>
+        <p data-hero class="hero-eyebrow">
+          <span>India · Working globally · Open for 2026</span>
+        </p>
 
-      <p data-hero class="mt-5 max-w-xl text-sm leading-7 text-subtle sm:text-base sm:leading-8">
-        Ten years making intimidating enterprise software — iPaaS, agentic AI, WealthTech — into
-        products people will actually open. I do the strategy, the system, and the code that ships,
-        which means fewer handoffs and no gap between the design and what gets built.
-      </p>
+        <h1 class="hero-title" data-hero-title>
+          <span class="hero-line"><span class="hero-line-inner">I design</span></span>{' '}
+          <span class="hero-line"><span class="hero-line-inner">complex software,</span></span>{' '}
+          <span class="hero-line hero-line-turn"><span class="hero-line-inner">then I build it.</span></span>
+        </h1>
 
-      <div data-hero class="mt-9 flex flex-wrap items-center gap-3">
-        <a href="#work" class="button-primary px-6 py-3 text-sm">See my work</a>
-        <a href="/resume" class="button-secondary px-6 py-3 text-sm">Read the resume</a>
+        <p data-hero class="mt-4 max-w-md text-sm font-medium text-foreground sm:text-base">
+          Design Engineer. Interface architecture, design systems, and the production front-end
+          that ships them.
+        </p>
+
+        <p data-hero class="mt-3 max-w-md text-sm leading-7 text-muted">
+          Ten years making intimidating enterprise software — iPaaS, agentic AI, WealthTech — into
+          products people will actually open. I do the strategy, the system, and the code that
+          ships, which means fewer handoffs and no gap between the design and what gets built.
+        </p>
+
+        <div data-hero class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#work" class="button-primary px-6 py-3 text-sm">See my work</a>
+          <a href="/resume" class="button-secondary px-6 py-3 text-sm">Read the resume</a>
+        </div>
+      </div>
+
+      {
+        latest && headlineMetric && (
+          <div class="hero-beat2" data-hero-beat2>
+            <a href={latest.href} class="hero-latest surface-strong card-lift">
+              <span class="hero-latest-label">Latest shipped</span>
+              <span class="hero-latest-figure">
+                <span class="hero-latest-value">{headlineMetric.value}</span>
+                <span class="hero-latest-unit">{headlineMetric.label}</span>
+              </span>
+              <span class="hero-latest-title">
+                {latest.title}
+                <span class="hero-latest-arrow" aria-hidden="true">→</span>
+              </span>
+              <span class="hero-latest-meta">
+                {latest.status} · {latest.category}
+              </span>
+            </a>
+          </div>
+        )
+      }
+
+      <div class="hero-scroll-hint" data-hero-scroll-hint aria-hidden="true">
+        <span class="hero-scroll-dot"></span>
+        <span>Scroll to explore</span>
       </div>
     </div>
-
-    {
-      latest && headlineMetric && (
-        <a data-hero href={latest.href} class="hero-latest">
-          <span class="hero-latest-label">Latest shipped</span>
-          <span class="hero-latest-figure">
-            <span class="hero-latest-value">{headlineMetric.value}</span>
-            <span class="hero-latest-unit">{headlineMetric.label}</span>
-          </span>
-          <span class="hero-latest-title">
-            {latest.title}
-            <span class="hero-latest-arrow" aria-hidden="true">→</span>
-          </span>
-          <span class="hero-latest-meta">
-            {latest.status} · {latest.category}
-          </span>
-        </a>
-      )
-    }
   </div>
 </section>
 
+<script>
+  import { initHeroVideoScrub } from '../../scripts/heroVideoScrub';
+
+  const stage = document.querySelector<HTMLElement>('[data-hero-stage]');
+  if (stage) {
+    initHeroVideoScrub(stage);
+  }
+</script>
+
 <style>
-  /* Open hero, no tile: no border, fill or shadow of its own. */
-  .hero {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: clamp(1.75rem, 4vw, 3rem);
-    min-height: min(88svh, 62rem);
+  .hero-stage {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .hero-poster,
+  .hero-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 64% 45%;
+    transform: scale(1.03);
+    pointer-events: none;
+  }
+
+  .hero-poster--night {
+    display: none;
+  }
+
+  :global(html[data-theme='dark']) .hero-poster--day {
+    display: none;
+  }
+
+  :global(html[data-theme='dark']) .hero-poster--night {
+    display: block;
+  }
+
+  .hero-canvas {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 260ms ease;
+  }
+
+  .hero-stage.is-canvas-ready .hero-canvas {
+    opacity: 1;
+  }
+
+  .hero-stage.is-canvas-ready .hero-poster {
+    opacity: 0;
+  }
+
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background:
+      linear-gradient(
+        to top,
+        var(--background) 0%,
+        color-mix(in srgb, var(--background) 72%, transparent) 10%,
+        transparent 28%
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--background) 42%, transparent) 0%,
+        transparent 16%
+      );
+  }
+
+  .hero-overlay {
+    position: relative;
+    z-index: 2;
   }
 
   .hero-eyebrow {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.85rem;
     font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.36em;
+    letter-spacing: 0.32em;
     color: var(--accent-text);
   }
 
-  /* The rule is the eyebrow's own, so it can never drift from the text. */
   .hero-eyebrow::after {
     content: '';
     flex: 1;
-    max-width: 16rem;
+    max-width: 10rem;
     height: 1px;
     background: var(--border-strong);
   }
 
   .hero-title {
+    margin-top: 1.1rem;
     font-family: 'Paytone One', serif;
-    font-size: clamp(2.25rem, 8.2vw, 7.75rem);
-    line-height: 0.98;
+    font-size: clamp(2.35rem, 4.9vw, 4.9rem);
+    line-height: 0.99;
     letter-spacing: -0.045em;
     color: var(--foreground);
     text-wrap: balance;
   }
 
-  /* Mask for the intro: clips the inner span while it slides up. The vertical
-     padding/negative margin pair gives descenders (p, g, comma) room so they
-     are not sliced, without changing the line spacing. */
   .hero-line {
     display: block;
     overflow: hidden;
@@ -139,23 +231,25 @@ const headlineMetric = latest?.metrics[0];
 
   .hero-line-inner {
     display: inline-block;
-    animation: hero-line-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation: hero-line-in 0.85s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
 
   .hero-line:nth-of-type(1) .hero-line-inner { animation-delay: 0.04s; }
-  .hero-line:nth-of-type(2) .hero-line-inner { animation-delay: 0.14s; }
-  .hero-line:nth-of-type(3) .hero-line-inner { animation-delay: 0.24s; }
+  .hero-line:nth-of-type(2) .hero-line-inner { animation-delay: 0.13s; }
+  .hero-line:nth-of-type(3) .hero-line-inner { animation-delay: 0.22s; }
 
-  /* Keep opacity: 1 so the LCP paragraph paints at FCP with zero render delay. */
+  .hero-line-turn {
+    color: var(--accent-text);
+  }
+
   [data-hero] {
     animation: hero-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
 
-  .hero-eyebrow[data-hero] { animation-delay: 0.05s; }
-  .hero-copy p:nth-of-type(1)[data-hero] { animation-delay: 0.12s; }
-  .hero-copy p:nth-of-type(2)[data-hero] { animation-delay: 0.18s; }
-  .hero-copy div[data-hero] { animation-delay: 0.24s; }
-  .hero-latest[data-hero] { animation-delay: 0.28s; }
+  .hero-eyebrow[data-hero] { animation-delay: 0.04s; }
+  .hero-beat1 p:nth-of-type(2)[data-hero] { animation-delay: 0.12s; }
+  .hero-beat1 p:nth-of-type(3)[data-hero] { animation-delay: 0.18s; }
+  .hero-beat1 div[data-hero] { animation-delay: 0.24s; }
 
   @keyframes hero-line-in {
     from {
@@ -168,41 +262,22 @@ const headlineMetric = latest?.metrics[0];
 
   @keyframes hero-rise {
     from {
-      transform: translate3d(0, 16px, 0);
+      transform: translate3d(0, 14px, 0);
     }
     to {
       transform: none;
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .hero-line-inner,
-    [data-hero] {
-      animation: none;
-    }
-  }
-
-  .hero-line-turn {
-    color: var(--accent-text);
-  }
-
-  .hero-lower {
-    display: grid;
-    gap: clamp(2rem, 5vw, 3rem);
-    padding-top: clamp(1.75rem, 4vw, 2.75rem);
-    border-top: 1px solid var(--border-strong);
-  }
-
-  .hero-copy {
-    max-width: 38rem;
-  }
-
   .hero-latest {
     display: grid;
     gap: 0.35rem;
     align-content: start;
-    padding-left: 1.25rem;
-    border-left: 2px solid var(--accent);
+    padding: 1.35rem 1.5rem;
+    border-radius: 1.5rem;
+    border-left: 3px solid var(--accent);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     color: var(--foreground);
     text-decoration: none;
   }
@@ -219,12 +294,12 @@ const headlineMetric = latest?.metrics[0];
     display: flex;
     align-items: baseline;
     gap: 0.75rem;
-    margin-top: 0.4rem;
+    margin-top: 0.35rem;
   }
 
   .hero-latest-value {
     font-family: 'Paytone One', serif;
-    font-size: clamp(3rem, 6vw, 4.5rem);
+    font-size: clamp(2.6rem, 5vw, 4rem);
     line-height: 1;
     letter-spacing: -0.04em;
     color: var(--accent-text);
@@ -239,9 +314,9 @@ const headlineMetric = latest?.metrics[0];
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    margin-top: 0.5rem;
+    margin-top: 0.45rem;
     font-family: 'Paytone One', serif;
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     letter-spacing: -0.02em;
   }
 
@@ -260,26 +335,182 @@ const headlineMetric = latest?.metrics[0];
     color: var(--subtle);
   }
 
+  .hero-scroll-hint {
+    display: none;
+  }
+
+  /* Desktop (>= 768px): full-bleed sticky 100svh stage inside a 230svh runway */
   @media (min-width: 768px) {
-    /* The turn of the sentence steps in; the indent is what makes the three
-       lines a composition rather than a left-aligned paragraph. */
-    .hero-line-turn {
-      padding-left: clamp(2rem, 12vw, 11rem);
+    .hero-stage {
+      height: 230svh;
+      margin-top: calc(var(--site-nav-height, 4.75rem) * -1);
+    }
+
+    .hero-viewport {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+    }
+
+    .hero-poster,
+    .hero-canvas {
+      position: absolute;
+      inset: 0;
+      object-position: 50% 45%;
+    }
+
+    /* Directional theme-matched mist on the left sky so Beat 1 & Beat 2 keep AA contrast */
+    .hero-scrim {
+      background:
+        linear-gradient(
+          90deg,
+          color-mix(in srgb, var(--background) 88%, transparent) 0%,
+          color-mix(in srgb, var(--background) 70%, transparent) 32%,
+          color-mix(in srgb, var(--background) 22%, transparent) 54%,
+          transparent 74%
+        ),
+        linear-gradient(
+          to top,
+          var(--background) 0%,
+          color-mix(in srgb, var(--background) 78%, transparent) 11%,
+          transparent 30%
+        ),
+        linear-gradient(
+          to bottom,
+          color-mix(in srgb, var(--background) 44%, transparent) 0%,
+          transparent 16%
+        );
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: calc(var(--site-nav-height, 4.75rem) + 1rem);
+      padding-bottom: clamp(2rem, 5vh, 3.5rem);
+      pointer-events: none;
+    }
+
+    .hero-beat1 {
+      max-width: min(35rem, 50%);
+      pointer-events: auto;
+    }
+
+    .hero-beat2 {
+      position: absolute;
+      left: clamp(1rem, 3vw, 1.75rem);
+      bottom: clamp(2.5rem, 7vh, 4.5rem);
+      width: min(26rem, calc(100% - 2rem));
+      pointer-events: auto;
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      left: clamp(1rem, 3vw, 1.75rem);
+      bottom: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--subtle);
+    }
+
+    .hero-scroll-dot {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 9999px;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
     }
   }
 
-  @media (min-width: 1024px) {
-    .hero-lower {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      align-items: end;
+  /* Mobile (< 768px): stacked 16:9 sticky visual stage above clean editorial copy */
+  @media (max-width: 767px) {
+    .hero-stage {
+      padding-bottom: 2.5rem;
     }
 
-    .hero-copy {
-      grid-column: 1 / span 7;
+    .hero-viewport {
+      display: flex;
+      flex-direction: column;
     }
 
-    .hero-latest {
-      grid-column: 9 / span 4;
+    .hero-poster,
+    .hero-canvas {
+      aspect-ratio: 16 / 9;
+      height: auto;
+      position: relative;
+      object-position: 62% 45%;
+    }
+
+    .hero-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: auto;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(
+        to top,
+        var(--background) 0%,
+        color-mix(in srgb, var(--background) 45%, transparent) 18%,
+        transparent 45%
+      );
+    }
+
+    .hero-overlay {
+      padding-top: 1.25rem;
+      display: grid;
+      gap: 2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-line-inner,
+    [data-hero] {
+      animation: none;
+    }
+
+    @media (min-width: 768px) {
+      .hero-stage {
+        height: auto;
+        min-height: 100svh;
+      }
+
+      .hero-viewport {
+        position: relative;
+        min-height: 100svh;
+      }
+
+      .hero-overlay {
+        position: relative;
+        min-height: 100svh;
+        justify-content: space-between;
+        gap: 2.5rem;
+      }
+
+      .hero-beat2 {
+        position: relative;
+        left: auto;
+        bottom: auto;
+      }
+
+      .hero-scroll-hint {
+        display: none;
+      }
     }
   }
 </style>

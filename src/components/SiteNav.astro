@@ -138,6 +138,18 @@ const items = links.map((link) => ({ ...link, active: link.match(p) }));
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
+    padding: 0.3rem 0.65rem 0.3rem 0.4rem;
+    border-radius: 999px;
+    transition:
+      background-color 220ms ease,
+      border-color 220ms ease;
+  }
+
+  :global(body:has(.hero-stage)) .site-nav:not(.is-scrolled) .site-nav__brand {
+    background: var(--surface-strong);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
   }
 
   .site-nav__links {

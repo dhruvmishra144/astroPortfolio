@@ -16,10 +16,11 @@
 import sharp from 'sharp';
 
 // Token values copied from src/styles/global.css (light theme).
-const INK = '#0b1a2b';
-const ACCENT = '#1560bd';
-const MUTED = '#3c536e';
-const DOT = 'rgba(11, 26, 43, 0.10)';
+const INK = '#141210';
+const ACCENT = '#786018';
+const RULE_GOLD = '#b09030';
+const MUTED = '#4a443e';
+const DOT = 'rgba(20, 18, 16, 0.10)';
 
 const FONT = "'Helvetica Neue', Helvetica, Arial, sans-serif";
 
@@ -27,16 +28,16 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="48%" stop-color="#fbfdfe"/>
-      <stop offset="100%" stop-color="#f1f5fb"/>
+      <stop offset="48%" stop-color="#fcfbfa"/>
+      <stop offset="100%" stop-color="#f4f2ef"/>
     </linearGradient>
     <radialGradient id="glowA" cx="8%" cy="4%" r="55%">
-      <stop offset="0%" stop-color="rgba(21,96,189,0.16)"/>
-      <stop offset="100%" stop-color="rgba(21,96,189,0)"/>
+      <stop offset="0%" stop-color="rgba(168,178,192,0.18)"/>
+      <stop offset="100%" stop-color="rgba(168,178,192,0)"/>
     </radialGradient>
     <radialGradient id="glowB" cx="94%" cy="96%" r="55%">
-      <stop offset="0%" stop-color="rgba(234,200,140,0.16)"/>
-      <stop offset="100%" stop-color="rgba(234,200,140,0)"/>
+      <stop offset="0%" stop-color="rgba(176,144,48,0.18)"/>
+      <stop offset="100%" stop-color="rgba(176,144,48,0)"/>
     </radialGradient>
     <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1.6" fill="${DOT}"/>
@@ -57,7 +58,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
   <rect width="1200" height="630" fill="url(#dots)" mask="url(#dotMask)"/>
 
   <!-- accent rule -->
-  <rect x="80" y="132" width="64" height="5" rx="2.5" fill="${ACCENT}"/>
+  <rect x="80" y="132" width="64" height="5" rx="2.5" fill="${RULE_GOLD}"/>
 
   <text x="80" y="112" font-family="${FONT}" font-size="21" font-weight="700"
         letter-spacing="5.4" fill="${ACCENT}">DHRUVMISHRA.IN</text>
@@ -72,7 +73,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
   <text x="80" y="486" font-family="${FONT}" font-size="30" font-weight="400"
         fill="${MUTED}">front-end that ships them.</text>
 
-  <rect x="80" y="536" width="420" height="1" fill="rgba(11,26,43,0.14)"/>
+  <rect x="80" y="536" width="420" height="1" fill="rgba(20,18,16,0.14)"/>
   <text x="80" y="578" font-family="${FONT}" font-size="26" font-weight="700"
         fill="${INK}">Dhruv Mishra</text>
   <text x="255" y="578" font-family="${FONT}" font-size="26" font-weight="400"
